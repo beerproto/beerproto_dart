@@ -14,6 +14,31 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+class BrewTurnStatus extends $pb.ProtobufEnum {
+  static const BrewTurnStatus BREW_TURN_STATUS_UNSPECIFIED =
+      BrewTurnStatus._(0, _omitEnumNames ? '' : 'BREW_TURN_STATUS_UNSPECIFIED');
+  static const BrewTurnStatus BREW_TURN_STATUS_PLANNED =
+      BrewTurnStatus._(1, _omitEnumNames ? '' : 'BREW_TURN_STATUS_PLANNED');
+  static const BrewTurnStatus BREW_TURN_STATUS_BREWING =
+      BrewTurnStatus._(2, _omitEnumNames ? '' : 'BREW_TURN_STATUS_BREWING');
+  static const BrewTurnStatus BREW_TURN_STATUS_DONE =
+      BrewTurnStatus._(3, _omitEnumNames ? '' : 'BREW_TURN_STATUS_DONE');
+
+  static const $core.List<BrewTurnStatus> values = <BrewTurnStatus>[
+    BREW_TURN_STATUS_UNSPECIFIED,
+    BREW_TURN_STATUS_PLANNED,
+    BREW_TURN_STATUS_BREWING,
+    BREW_TURN_STATUS_DONE,
+  ];
+
+  static final $core.List<BrewTurnStatus?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static BrewTurnStatus? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const BrewTurnStatus._(super.value, super.name);
+}
+
 /// The shape of wine being made, for the sake of the acidity it is aimed at.
 ///
 /// Titratable acidity is the one target where wines genuinely disagree with

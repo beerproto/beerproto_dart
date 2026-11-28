@@ -33,18 +33,18 @@ class Batch extends $pb.GeneratedMessage {
     $core.int? batch,
     $0.Timestamp? date,
     BatchStatusType? status,
-    $core.int? brewStep,
     $1.EquipmentType? equipment,
     $core.Iterable<Starter>? starters,
     WaterAdjustmentStrategyType? waterAdjustmentStrategy,
-    $core.Iterable<MashAcidAddition>? mashAcidAdditions,
     FermentationProfile? fermentationProfile,
     Measurements? measurements,
-    Estimates? estimates,
     $core.Iterable<Log>? logs,
     $core.String? notes,
     $core.double? rating,
     WineStyleType? wineStyle,
+    $core.Iterable<$1.VesselUse>? vesselUses,
+    $core.Iterable<BrewTurn>? turns,
+    $core.Iterable<VesselTransfer>? transfers,
   }) {
     final result = Batch._();
     if (id != null) result.id = id;
@@ -53,21 +53,20 @@ class Batch extends $pb.GeneratedMessage {
     if (batch != null) result.batch = batch;
     if (date != null) result.date = date;
     if (status != null) result.status = status;
-    if (brewStep != null) result.brewStep = brewStep;
     if (equipment != null) result.equipment = equipment;
     if (starters != null) result.starters.addAll(starters);
     if (waterAdjustmentStrategy != null)
       result.waterAdjustmentStrategy = waterAdjustmentStrategy;
-    if (mashAcidAdditions != null)
-      result.mashAcidAdditions.addAll(mashAcidAdditions);
     if (fermentationProfile != null)
       result.fermentationProfile = fermentationProfile;
     if (measurements != null) result.measurements = measurements;
-    if (estimates != null) result.estimates = estimates;
     if (logs != null) result.logs.addAll(logs);
     if (notes != null) result.notes = notes;
     if (rating != null) result.rating = rating;
     if (wineStyle != null) result.wineStyle = wineStyle;
+    if (vesselUses != null) result.vesselUses.addAll(vesselUses);
+    if (turns != null) result.turns.addAll(turns);
+    if (transfers != null) result.transfers.addAll(transfers);
     return result;
   }
 
@@ -92,7 +91,6 @@ class Batch extends $pb.GeneratedMessage {
         subBuilder: $0.Timestamp.$_createMessage)
     ..aE<BatchStatusType>(6, _omitFieldNames ? '' : 'status',
         enumValues: BatchStatusType.values)
-    ..aI(7, _omitFieldNames ? '' : 'brewStep', fieldType: $pb.PbFieldType.OU3)
     ..aOM<$1.EquipmentType>(8, _omitFieldNames ? '' : 'equipment',
         subBuilder: $1.EquipmentType.$_createMessage)
     ..pPM<Starter>(9, _omitFieldNames ? '' : 'starters',
@@ -100,20 +98,22 @@ class Batch extends $pb.GeneratedMessage {
     ..aE<WaterAdjustmentStrategyType>(
         10, _omitFieldNames ? '' : 'waterAdjustmentStrategy',
         enumValues: WaterAdjustmentStrategyType.values)
-    ..pPM<MashAcidAddition>(11, _omitFieldNames ? '' : 'mashAcidAdditions',
-        subBuilder: MashAcidAddition.$_createMessage)
     ..aOM<FermentationProfile>(12, _omitFieldNames ? '' : 'fermentationProfile',
         subBuilder: FermentationProfile.$_createMessage)
     ..aOM<Measurements>(13, _omitFieldNames ? '' : 'measurements',
         subBuilder: Measurements.$_createMessage)
-    ..aOM<Estimates>(14, _omitFieldNames ? '' : 'estimates',
-        subBuilder: Estimates.$_createMessage)
     ..pPM<Log>(15, _omitFieldNames ? '' : 'logs',
         subBuilder: Log.$_createMessage)
     ..aOS(16, _omitFieldNames ? '' : 'notes')
     ..aD(17, _omitFieldNames ? '' : 'rating')
     ..aE<WineStyleType>(18, _omitFieldNames ? '' : 'wineStyle',
         enumValues: WineStyleType.values)
+    ..pPM<$1.VesselUse>(19, _omitFieldNames ? '' : 'vesselUses',
+        subBuilder: $1.VesselUse.$_createMessage)
+    ..pPM<BrewTurn>(20, _omitFieldNames ? '' : 'turns',
+        subBuilder: BrewTurn.$_createMessage)
+    ..pPM<VesselTransfer>(21, _omitFieldNames ? '' : 'transfers',
+        subBuilder: VesselTransfer.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -178,6 +178,8 @@ class Batch extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearBatch() => $_clearField(4);
 
+  /// The batch's planned start, which a schedule reads. Each turn has its own
+  /// brew_date; the first turn's defaults to this.
   @$pb.TagNumber(5)
   $0.Timestamp get date => $_getN(4);
   @$pb.TagNumber(5)
@@ -198,107 +200,664 @@ class Batch extends $pb.GeneratedMessage {
   @$pb.TagNumber(6)
   void clearStatus() => $_clearField(6);
 
-  @$pb.TagNumber(7)
-  $core.int get brewStep => $_getIZ(6);
-  @$pb.TagNumber(7)
-  set brewStep($core.int value) => $_setUnsignedInt32(6, value);
-  @$pb.TagNumber(7)
-  $core.bool hasBrewStep() => $_has(6);
-  @$pb.TagNumber(7)
-  void clearBrewStep() => $_clearField(7);
-
+  /// Every vessel the batch uses, hot side and cold, each once however many
+  /// jobs it does. Which job each does is in vessel_uses here (the cold side)
+  /// and in each turn's vessel_uses (its hot side).
   @$pb.TagNumber(8)
-  $1.EquipmentType get equipment => $_getN(7);
+  $1.EquipmentType get equipment => $_getN(6);
   @$pb.TagNumber(8)
   set equipment($1.EquipmentType value) => $_setField(8, value);
   @$pb.TagNumber(8)
-  $core.bool hasEquipment() => $_has(7);
+  $core.bool hasEquipment() => $_has(6);
   @$pb.TagNumber(8)
   void clearEquipment() => $_clearField(8);
   @$pb.TagNumber(8)
-  $1.EquipmentType ensureEquipment() => $_ensure(7);
+  $1.EquipmentType ensureEquipment() => $_ensure(6);
 
   @$pb.TagNumber(9)
-  $pb.PbList<Starter> get starters => $_getList(8);
+  $pb.PbList<Starter> get starters => $_getList(7);
 
   @$pb.TagNumber(10)
-  WaterAdjustmentStrategyType get waterAdjustmentStrategy => $_getN(9);
+  WaterAdjustmentStrategyType get waterAdjustmentStrategy => $_getN(8);
   @$pb.TagNumber(10)
   set waterAdjustmentStrategy(WaterAdjustmentStrategyType value) =>
       $_setField(10, value);
   @$pb.TagNumber(10)
-  $core.bool hasWaterAdjustmentStrategy() => $_has(9);
+  $core.bool hasWaterAdjustmentStrategy() => $_has(8);
   @$pb.TagNumber(10)
   void clearWaterAdjustmentStrategy() => $_clearField(10);
 
-  @$pb.TagNumber(11)
-  $pb.PbList<MashAcidAddition> get mashAcidAdditions => $_getList(10);
-
   @$pb.TagNumber(12)
-  FermentationProfile get fermentationProfile => $_getN(11);
+  FermentationProfile get fermentationProfile => $_getN(9);
   @$pb.TagNumber(12)
   set fermentationProfile(FermentationProfile value) => $_setField(12, value);
   @$pb.TagNumber(12)
-  $core.bool hasFermentationProfile() => $_has(11);
+  $core.bool hasFermentationProfile() => $_has(9);
   @$pb.TagNumber(12)
   void clearFermentationProfile() => $_clearField(12);
   @$pb.TagNumber(12)
-  FermentationProfile ensureFermentationProfile() => $_ensure(11);
+  FermentationProfile ensureFermentationProfile() => $_ensure(9);
 
   @$pb.TagNumber(13)
-  Measurements get measurements => $_getN(12);
+  Measurements get measurements => $_getN(10);
   @$pb.TagNumber(13)
   set measurements(Measurements value) => $_setField(13, value);
   @$pb.TagNumber(13)
-  $core.bool hasMeasurements() => $_has(12);
+  $core.bool hasMeasurements() => $_has(10);
   @$pb.TagNumber(13)
   void clearMeasurements() => $_clearField(13);
   @$pb.TagNumber(13)
-  Measurements ensureMeasurements() => $_ensure(12);
-
-  /// What the recipe predicted, frozen at Brew. See Estimates.
-  @$pb.TagNumber(14)
-  Estimates get estimates => $_getN(13);
-  @$pb.TagNumber(14)
-  set estimates(Estimates value) => $_setField(14, value);
-  @$pb.TagNumber(14)
-  $core.bool hasEstimates() => $_has(13);
-  @$pb.TagNumber(14)
-  void clearEstimates() => $_clearField(14);
-  @$pb.TagNumber(14)
-  Estimates ensureEstimates() => $_ensure(13);
+  Measurements ensureMeasurements() => $_ensure(10);
 
   @$pb.TagNumber(15)
-  $pb.PbList<Log> get logs => $_getList(14);
+  $pb.PbList<Log> get logs => $_getList(11);
 
   @$pb.TagNumber(16)
-  $core.String get notes => $_getSZ(15);
+  $core.String get notes => $_getSZ(12);
   @$pb.TagNumber(16)
-  set notes($core.String value) => $_setString(15, value);
+  set notes($core.String value) => $_setString(12, value);
   @$pb.TagNumber(16)
-  $core.bool hasNotes() => $_has(15);
+  $core.bool hasNotes() => $_has(12);
   @$pb.TagNumber(16)
   void clearNotes() => $_clearField(16);
 
   @$pb.TagNumber(17)
-  $core.double get rating => $_getN(16);
+  $core.double get rating => $_getN(13);
   @$pb.TagNumber(17)
-  set rating($core.double value) => $_setDouble(16, value);
+  set rating($core.double value) => $_setDouble(13, value);
   @$pb.TagNumber(17)
-  $core.bool hasRating() => $_has(16);
+  $core.bool hasRating() => $_has(13);
   @$pb.TagNumber(17)
   void clearRating() => $_clearField(17);
 
   /// Which acidity target a wine is being made to. Empty for anything that is
   /// not wine.
   @$pb.TagNumber(18)
-  WineStyleType get wineStyle => $_getN(17);
+  WineStyleType get wineStyle => $_getN(14);
   @$pb.TagNumber(18)
   set wineStyle(WineStyleType value) => $_setField(18, value);
   @$pb.TagNumber(18)
-  $core.bool hasWineStyle() => $_has(17);
+  $core.bool hasWineStyle() => $_has(14);
   @$pb.TagNumber(18)
   void clearWineStyle() => $_clearField(18);
+
+  /// The cold-side jobs: FERMENTER, AGING_VESSEL and PACKAGING_VESSEL (a brite
+  /// tank), each naming an item of equipment. A split fermentation is two
+  /// FERMENTER uses, each with its share. The hot-side jobs are on the turns.
+  @$pb.TagNumber(19)
+  $pb.PbList<$1.VesselUse> get vesselUses => $_getList(15);
+
+  /// The runs of the hot side, in order. A batch brewed once has one; a double
+  /// batch has two, both into this batch's one cold side. Never empty.
+  @$pb.TagNumber(20)
+  $pb.PbList<BrewTurn> get turns => $_getList(16);
+
+  /// The beer moving between the cold-side vessels, in order of `at`.
+  @$pb.TagNumber(21)
+  $pb.PbList<VesselTransfer> get transfers => $_getList(17);
+}
+
+/// One run of a batch's hot side: its own brew day, vessels, progress and
+/// brew-day measurements. Every turn brews the recipe once, at its batch size,
+/// into the batch's fermenting vessels.
+class BrewTurn extends $pb.GeneratedMessage {
+  factory BrewTurn({
+    $core.String? id,
+    $0.Timestamp? brewDate,
+    $core.Iterable<$1.VesselUse>? vesselUses,
+    $core.int? brewStep,
+    BrewTurnMeasurements? measurements,
+    BrewTurnStatus? status,
+    $core.Iterable<MashAcidAddition>? mashAcidAdditions,
+    Estimates? estimates,
+  }) {
+    final result = BrewTurn._();
+    if (id != null) result.id = id;
+    if (brewDate != null) result.brewDate = brewDate;
+    if (vesselUses != null) result.vesselUses.addAll(vesselUses);
+    if (brewStep != null) result.brewStep = brewStep;
+    if (measurements != null) result.measurements = measurements;
+    if (status != null) result.status = status;
+    if (mashAcidAdditions != null)
+      result.mashAcidAdditions.addAll(mashAcidAdditions);
+    if (estimates != null) result.estimates = estimates;
+    return result;
+  }
+
+  BrewTurn._();
+
+  factory BrewTurn.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BrewTurn()..mergeFromBuffer(data, registry);
+  factory BrewTurn.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BrewTurn()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BrewTurn',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'beerproto.v1'),
+      createEmptyInstance: BrewTurn.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOM<$0.Timestamp>(2, _omitFieldNames ? '' : 'brewDate',
+        subBuilder: $0.Timestamp.$_createMessage)
+    ..pPM<$1.VesselUse>(3, _omitFieldNames ? '' : 'vesselUses',
+        subBuilder: $1.VesselUse.$_createMessage)
+    ..aI(4, _omitFieldNames ? '' : 'brewStep', fieldType: $pb.PbFieldType.OU3)
+    ..aOM<BrewTurnMeasurements>(5, _omitFieldNames ? '' : 'measurements',
+        subBuilder: BrewTurnMeasurements.$_createMessage)
+    ..aE<BrewTurnStatus>(6, _omitFieldNames ? '' : 'status',
+        enumValues: BrewTurnStatus.values)
+    ..pPM<MashAcidAddition>(7, _omitFieldNames ? '' : 'mashAcidAdditions',
+        subBuilder: MashAcidAddition.$_createMessage)
+    ..aOM<Estimates>(8, _omitFieldNames ? '' : 'estimates',
+        subBuilder: Estimates.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BrewTurn clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BrewTurn copyWith(void Function(BrewTurn) updates) =>
+      super.copyWith((message) => updates(message as BrewTurn)) as BrewTurn;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BrewTurn() / BrewTurn.new instead')
+  static BrewTurn create() => BrewTurn._();
+  static $pb.GeneratedMessage $_createMessage() => BrewTurn._();
+  @$core.override
+  BrewTurn createEmptyInstance() => BrewTurn._();
+  @$core.pragma('dart2js:noInline')
+  static BrewTurn getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BrewTurn>(BrewTurn.$_createMessage);
+  static BrewTurn? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $0.Timestamp get brewDate => $_getN(1);
+  @$pb.TagNumber(2)
+  set brewDate($0.Timestamp value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBrewDate() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBrewDate() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Timestamp ensureBrewDate() => $_ensure(1);
+
+  /// This turn's hot-side jobs: HLT, MASH_TUN, LAUTER_TUN, BREW_KETTLE and
+  /// WHIRLPOOL_VESSEL, each naming an item of the batch's equipment. Empty for
+  /// a recipe with no hot side (a no-boil kit, a fresh wort kit).
+  @$pb.TagNumber(3)
+  $pb.PbList<$1.VesselUse> get vesselUses => $_getList(2);
+
+  /// How far through its brew-day steps this turn is.
+  @$pb.TagNumber(4)
+  $core.int get brewStep => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set brewStep($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasBrewStep() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearBrewStep() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  BrewTurnMeasurements get measurements => $_getN(4);
+  @$pb.TagNumber(5)
+  set measurements(BrewTurnMeasurements value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMeasurements() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMeasurements() => $_clearField(5);
+  @$pb.TagNumber(5)
+  BrewTurnMeasurements ensureMeasurements() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  BrewTurnStatus get status => $_getN(5);
+  @$pb.TagNumber(6)
+  set status(BrewTurnStatus value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasStatus() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearStatus() => $_clearField(6);
+
+  /// The acid doses committed for this turn's mash. See MashAcidAddition.
+  @$pb.TagNumber(7)
+  $pb.PbList<MashAcidAddition> get mashAcidAdditions => $_getList(6);
+
+  /// What the recipe predicted for this turn, frozen when it is brewed. Per
+  /// turn because the figures depend on the vessels it is brewed in, and a
+  /// second turn may use another kettle. See Estimates.
+  @$pb.TagNumber(8)
+  Estimates get estimates => $_getN(7);
+  @$pb.TagNumber(8)
+  set estimates(Estimates value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasEstimates() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearEstimates() => $_clearField(8);
+  @$pb.TagNumber(8)
+  Estimates ensureEstimates() => $_ensure(7);
+}
+
+/// What is measured on one turn's brew day. The batch's own Measurements hold
+/// what is measured after the turns come together in the fermenting vessels.
+class BrewTurnMeasurements extends $pb.GeneratedMessage {
+  factory BrewTurnMeasurements({
+    $2.VolumeType? boilVolume,
+    $2.VolumeType? preBoilVolume,
+    $2.VolumeType? postBoilKettleVolume,
+    $2.VolumeType? boilOffPerHour,
+    $2.VolumeType? fermenterVolume,
+    $2.GravityType? firstWortGravity,
+    $2.GravityType? preBoilGravity,
+    $2.GravityType? postBoilGravity,
+    $2.GravityType? originalGravity,
+    $2.PercentType? conversionEfficiency,
+    $2.PercentType? lauterEfficiency,
+    $2.PercentType? mashEfficiency,
+    $2.PercentType? brewhouseEfficiency,
+    $2.AcidityType? mashPh,
+    $2.TimeType? boilTime,
+  }) {
+    final result = BrewTurnMeasurements._();
+    if (boilVolume != null) result.boilVolume = boilVolume;
+    if (preBoilVolume != null) result.preBoilVolume = preBoilVolume;
+    if (postBoilKettleVolume != null)
+      result.postBoilKettleVolume = postBoilKettleVolume;
+    if (boilOffPerHour != null) result.boilOffPerHour = boilOffPerHour;
+    if (fermenterVolume != null) result.fermenterVolume = fermenterVolume;
+    if (firstWortGravity != null) result.firstWortGravity = firstWortGravity;
+    if (preBoilGravity != null) result.preBoilGravity = preBoilGravity;
+    if (postBoilGravity != null) result.postBoilGravity = postBoilGravity;
+    if (originalGravity != null) result.originalGravity = originalGravity;
+    if (conversionEfficiency != null)
+      result.conversionEfficiency = conversionEfficiency;
+    if (lauterEfficiency != null) result.lauterEfficiency = lauterEfficiency;
+    if (mashEfficiency != null) result.mashEfficiency = mashEfficiency;
+    if (brewhouseEfficiency != null)
+      result.brewhouseEfficiency = brewhouseEfficiency;
+    if (mashPh != null) result.mashPh = mashPh;
+    if (boilTime != null) result.boilTime = boilTime;
+    return result;
+  }
+
+  BrewTurnMeasurements._();
+
+  factory BrewTurnMeasurements.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BrewTurnMeasurements()..mergeFromBuffer(data, registry);
+  factory BrewTurnMeasurements.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BrewTurnMeasurements()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BrewTurnMeasurements',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'beerproto.v1'),
+      createEmptyInstance: BrewTurnMeasurements.$_createMessage)
+    ..aOM<$2.VolumeType>(1, _omitFieldNames ? '' : 'boilVolume',
+        subBuilder: $2.VolumeType.$_createMessage)
+    ..aOM<$2.VolumeType>(2, _omitFieldNames ? '' : 'preBoilVolume',
+        subBuilder: $2.VolumeType.$_createMessage)
+    ..aOM<$2.VolumeType>(3, _omitFieldNames ? '' : 'postBoilKettleVolume',
+        subBuilder: $2.VolumeType.$_createMessage)
+    ..aOM<$2.VolumeType>(4, _omitFieldNames ? '' : 'boilOffPerHour',
+        subBuilder: $2.VolumeType.$_createMessage)
+    ..aOM<$2.VolumeType>(5, _omitFieldNames ? '' : 'fermenterVolume',
+        subBuilder: $2.VolumeType.$_createMessage)
+    ..aOM<$2.GravityType>(6, _omitFieldNames ? '' : 'firstWortGravity',
+        subBuilder: $2.GravityType.$_createMessage)
+    ..aOM<$2.GravityType>(7, _omitFieldNames ? '' : 'preBoilGravity',
+        subBuilder: $2.GravityType.$_createMessage)
+    ..aOM<$2.GravityType>(8, _omitFieldNames ? '' : 'postBoilGravity',
+        subBuilder: $2.GravityType.$_createMessage)
+    ..aOM<$2.GravityType>(9, _omitFieldNames ? '' : 'originalGravity',
+        subBuilder: $2.GravityType.$_createMessage)
+    ..aOM<$2.PercentType>(10, _omitFieldNames ? '' : 'conversionEfficiency',
+        subBuilder: $2.PercentType.$_createMessage)
+    ..aOM<$2.PercentType>(11, _omitFieldNames ? '' : 'lauterEfficiency',
+        subBuilder: $2.PercentType.$_createMessage)
+    ..aOM<$2.PercentType>(12, _omitFieldNames ? '' : 'mashEfficiency',
+        subBuilder: $2.PercentType.$_createMessage)
+    ..aOM<$2.PercentType>(13, _omitFieldNames ? '' : 'brewhouseEfficiency',
+        subBuilder: $2.PercentType.$_createMessage)
+    ..aOM<$2.AcidityType>(14, _omitFieldNames ? '' : 'mashPh',
+        subBuilder: $2.AcidityType.$_createMessage)
+    ..aOM<$2.TimeType>(15, _omitFieldNames ? '' : 'boilTime',
+        subBuilder: $2.TimeType.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BrewTurnMeasurements clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BrewTurnMeasurements copyWith(void Function(BrewTurnMeasurements) updates) =>
+      super.copyWith((message) => updates(message as BrewTurnMeasurements))
+          as BrewTurnMeasurements;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BrewTurnMeasurements() / BrewTurnMeasurements.new instead')
+  static BrewTurnMeasurements create() => BrewTurnMeasurements._();
+  static $pb.GeneratedMessage $_createMessage() => BrewTurnMeasurements._();
+  @$core.override
+  BrewTurnMeasurements createEmptyInstance() => BrewTurnMeasurements._();
+  @$core.pragma('dart2js:noInline')
+  static BrewTurnMeasurements getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BrewTurnMeasurements>(
+          BrewTurnMeasurements.$_createMessage);
+  static BrewTurnMeasurements? _defaultInstance;
+
+  /// Volumes, in process order. See Measurements for the boil_volume /
+  /// pre_boil_volume overlap these carry over.
+  @$pb.TagNumber(1)
+  $2.VolumeType get boilVolume => $_getN(0);
+  @$pb.TagNumber(1)
+  set boilVolume($2.VolumeType value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasBoilVolume() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBoilVolume() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $2.VolumeType ensureBoilVolume() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $2.VolumeType get preBoilVolume => $_getN(1);
+  @$pb.TagNumber(2)
+  set preBoilVolume($2.VolumeType value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPreBoilVolume() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPreBoilVolume() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $2.VolumeType ensurePreBoilVolume() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $2.VolumeType get postBoilKettleVolume => $_getN(2);
+  @$pb.TagNumber(3)
+  set postBoilKettleVolume($2.VolumeType value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPostBoilKettleVolume() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPostBoilKettleVolume() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $2.VolumeType ensurePostBoilKettleVolume() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $2.VolumeType get boilOffPerHour => $_getN(3);
+  @$pb.TagNumber(4)
+  set boilOffPerHour($2.VolumeType value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasBoilOffPerHour() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearBoilOffPerHour() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $2.VolumeType ensureBoilOffPerHour() => $_ensure(3);
+
+  /// What this turn put into the fermenting vessels. The batch's
+  /// Measurements.fermenter_volume is the whole, once every turn is in.
+  @$pb.TagNumber(5)
+  $2.VolumeType get fermenterVolume => $_getN(4);
+  @$pb.TagNumber(5)
+  set fermenterVolume($2.VolumeType value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasFermenterVolume() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearFermenterVolume() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $2.VolumeType ensureFermenterVolume() => $_ensure(4);
+
+  /// Gravities, in process order. `first_wort_gravity` is the first runnings,
+  /// before any sparge is collected; with pre_boil_gravity it separates
+  /// conversion in the tun from how well the grain bed was rinsed.
+  @$pb.TagNumber(6)
+  $2.GravityType get firstWortGravity => $_getN(5);
+  @$pb.TagNumber(6)
+  set firstWortGravity($2.GravityType value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasFirstWortGravity() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearFirstWortGravity() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $2.GravityType ensureFirstWortGravity() => $_ensure(5);
+
+  @$pb.TagNumber(7)
+  $2.GravityType get preBoilGravity => $_getN(6);
+  @$pb.TagNumber(7)
+  set preBoilGravity($2.GravityType value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPreBoilGravity() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPreBoilGravity() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $2.GravityType ensurePreBoilGravity() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $2.GravityType get postBoilGravity => $_getN(7);
+  @$pb.TagNumber(8)
+  set postBoilGravity($2.GravityType value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPostBoilGravity() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPostBoilGravity() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $2.GravityType ensurePostBoilGravity() => $_ensure(7);
+
+  /// The gravity this turn's wort went into the fermenter at. The batch's
+  /// Measurements.original_gravity is the turns mixed.
+  @$pb.TagNumber(9)
+  $2.GravityType get originalGravity => $_getN(8);
+  @$pb.TagNumber(9)
+  set originalGravity($2.GravityType value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasOriginalGravity() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearOriginalGravity() => $_clearField(9);
+  @$pb.TagNumber(9)
+  $2.GravityType ensureOriginalGravity() => $_ensure(8);
+
+  /// All four halves of beerproto.EfficiencyType, for this turn.
+  @$pb.TagNumber(10)
+  $2.PercentType get conversionEfficiency => $_getN(9);
+  @$pb.TagNumber(10)
+  set conversionEfficiency($2.PercentType value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasConversionEfficiency() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearConversionEfficiency() => $_clearField(10);
+  @$pb.TagNumber(10)
+  $2.PercentType ensureConversionEfficiency() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  $2.PercentType get lauterEfficiency => $_getN(10);
+  @$pb.TagNumber(11)
+  set lauterEfficiency($2.PercentType value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasLauterEfficiency() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearLauterEfficiency() => $_clearField(11);
+  @$pb.TagNumber(11)
+  $2.PercentType ensureLauterEfficiency() => $_ensure(10);
+
+  @$pb.TagNumber(12)
+  $2.PercentType get mashEfficiency => $_getN(11);
+  @$pb.TagNumber(12)
+  set mashEfficiency($2.PercentType value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasMashEfficiency() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearMashEfficiency() => $_clearField(12);
+  @$pb.TagNumber(12)
+  $2.PercentType ensureMashEfficiency() => $_ensure(11);
+
+  @$pb.TagNumber(13)
+  $2.PercentType get brewhouseEfficiency => $_getN(12);
+  @$pb.TagNumber(13)
+  set brewhouseEfficiency($2.PercentType value) => $_setField(13, value);
+  @$pb.TagNumber(13)
+  $core.bool hasBrewhouseEfficiency() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearBrewhouseEfficiency() => $_clearField(13);
+  @$pb.TagNumber(13)
+  $2.PercentType ensureBrewhouseEfficiency() => $_ensure(12);
+
+  @$pb.TagNumber(14)
+  $2.AcidityType get mashPh => $_getN(13);
+  @$pb.TagNumber(14)
+  set mashPh($2.AcidityType value) => $_setField(14, value);
+  @$pb.TagNumber(14)
+  $core.bool hasMashPh() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearMashPh() => $_clearField(14);
+  @$pb.TagNumber(14)
+  $2.AcidityType ensureMashPh() => $_ensure(13);
+
+  /// What the boil actually ran for. Drives the real boil-off rate.
+  @$pb.TagNumber(15)
+  $2.TimeType get boilTime => $_getN(14);
+  @$pb.TagNumber(15)
+  set boilTime($2.TimeType value) => $_setField(15, value);
+  @$pb.TagNumber(15)
+  $core.bool hasBoilTime() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearBoilTime() => $_clearField(15);
+  @$pb.TagNumber(15)
+  $2.TimeType ensureBoilTime() => $_ensure(14);
+}
+
+/// The beer moving from one set of cold-side vessels into the next: fermenters
+/// to a barrel, a barrel to a brite tank. A split fermentation's two fermenters
+/// going into one brite tank is one transfer.
+///
+/// Transfers go forwards only, fermenter → aging vessel → brite tank, and either
+/// later job may be skipped. Packaging straight from the vessels the beer is in
+/// needs no transfer.
+class VesselTransfer extends $pb.GeneratedMessage {
+  factory VesselTransfer({
+    $core.String? id,
+    $core.Iterable<$core.String>? fromItemIds,
+    $core.Iterable<$core.String>? toItemIds,
+    $0.Timestamp? at,
+    $2.VolumeType? volume,
+    $2.VolumeType? loss,
+  }) {
+    final result = VesselTransfer._();
+    if (id != null) result.id = id;
+    if (fromItemIds != null) result.fromItemIds.addAll(fromItemIds);
+    if (toItemIds != null) result.toItemIds.addAll(toItemIds);
+    if (at != null) result.at = at;
+    if (volume != null) result.volume = volume;
+    if (loss != null) result.loss = loss;
+    return result;
+  }
+
+  VesselTransfer._();
+
+  factory VesselTransfer.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      VesselTransfer()..mergeFromBuffer(data, registry);
+  factory VesselTransfer.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      VesselTransfer()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'VesselTransfer',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'beerproto.v1'),
+      createEmptyInstance: VesselTransfer.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..pPS(2, _omitFieldNames ? '' : 'fromItemIds')
+    ..pPS(3, _omitFieldNames ? '' : 'toItemIds')
+    ..aOM<$0.Timestamp>(4, _omitFieldNames ? '' : 'at',
+        subBuilder: $0.Timestamp.$_createMessage)
+    ..aOM<$2.VolumeType>(5, _omitFieldNames ? '' : 'volume',
+        subBuilder: $2.VolumeType.$_createMessage)
+    ..aOM<$2.VolumeType>(6, _omitFieldNames ? '' : 'loss',
+        subBuilder: $2.VolumeType.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VesselTransfer clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VesselTransfer copyWith(void Function(VesselTransfer) updates) =>
+      super.copyWith((message) => updates(message as VesselTransfer))
+          as VesselTransfer;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use VesselTransfer() / VesselTransfer.new instead')
+  static VesselTransfer create() => VesselTransfer._();
+  static $pb.GeneratedMessage $_createMessage() => VesselTransfer._();
+  @$core.override
+  VesselTransfer createEmptyInstance() => VesselTransfer._();
+  @$core.pragma('dart2js:noInline')
+  static VesselTransfer getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<VesselTransfer>(
+          VesselTransfer.$_createMessage);
+  static VesselTransfer? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  /// EquipmentItemType ids of the batch's equipment the beer left.
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get fromItemIds => $_getList(1);
+
+  /// EquipmentItemType ids of the batch's equipment the beer went into.
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.String> get toItemIds => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $0.Timestamp get at => $_getN(3);
+  @$pb.TagNumber(4)
+  set at($0.Timestamp value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAt() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAt() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.Timestamp ensureAt() => $_ensure(3);
+
+  /// What went in, across every `to` vessel.
+  @$pb.TagNumber(5)
+  $2.VolumeType get volume => $_getN(4);
+  @$pb.TagNumber(5)
+  set volume($2.VolumeType value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasVolume() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearVolume() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $2.VolumeType ensureVolume() => $_ensure(4);
+
+  /// What was left behind or spilt.
+  @$pb.TagNumber(6)
+  $2.VolumeType get loss => $_getN(5);
+  @$pb.TagNumber(6)
+  set loss($2.VolumeType value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLoss() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLoss() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $2.VolumeType ensureLoss() => $_ensure(5);
 }
 
 /// An acid dose the brewer has committed to for this batch's mash.
@@ -1284,65 +1843,40 @@ class FermentationProfile extends $pb.GeneratedMessage {
 ///
 /// Observations only. A change to the plan — a substituted hop, a different
 /// weight — is a design change, and belongs with the recipe rather than here.
+///
+/// These are the batch's figures once its turns are together in the fermenting
+/// vessels. What is measured on a brew day is per turn, on
+/// BrewTurnMeasurements.
 class Measurements extends $pb.GeneratedMessage {
   factory Measurements({
-    $2.VolumeType? boilVolume,
-    $2.VolumeType? preBoilVolume,
-    $2.VolumeType? postBoilKettleVolume,
     $2.VolumeType? batchVolume,
     $2.VolumeType? fermenterVolume,
     $2.VolumeType? fermenterTopup,
     $2.VolumeType? bottlingVolume,
     $2.VolumeType? packagingVolume,
-    $2.VolumeType? boilOffPerHour,
-    $2.GravityType? firstWortGravity,
-    $2.GravityType? preBoilGravity,
-    $2.GravityType? postBoilGravity,
     $2.GravityType? originalGravity,
     $2.GravityType? finalGravity,
-    $2.PercentType? conversionEfficiency,
-    $2.PercentType? lauterEfficiency,
-    $2.PercentType? mashEfficiency,
-    $2.PercentType? brewhouseEfficiency,
     $2.PercentType? alcoholByVolume,
     $2.PercentType? attenuation,
     $2.ColorType? color,
     $2.BitternessType? bitterness,
-    $2.AcidityType? mashPh,
     $2.AcidityType? beerPh,
-    $2.TimeType? boilTime,
     $2.TemperatureType? carbonationTemperature,
     $2.TitratableAcidityType? titratableAcidity,
   }) {
     final result = Measurements._();
-    if (boilVolume != null) result.boilVolume = boilVolume;
-    if (preBoilVolume != null) result.preBoilVolume = preBoilVolume;
-    if (postBoilKettleVolume != null)
-      result.postBoilKettleVolume = postBoilKettleVolume;
     if (batchVolume != null) result.batchVolume = batchVolume;
     if (fermenterVolume != null) result.fermenterVolume = fermenterVolume;
     if (fermenterTopup != null) result.fermenterTopup = fermenterTopup;
     if (bottlingVolume != null) result.bottlingVolume = bottlingVolume;
     if (packagingVolume != null) result.packagingVolume = packagingVolume;
-    if (boilOffPerHour != null) result.boilOffPerHour = boilOffPerHour;
-    if (firstWortGravity != null) result.firstWortGravity = firstWortGravity;
-    if (preBoilGravity != null) result.preBoilGravity = preBoilGravity;
-    if (postBoilGravity != null) result.postBoilGravity = postBoilGravity;
     if (originalGravity != null) result.originalGravity = originalGravity;
     if (finalGravity != null) result.finalGravity = finalGravity;
-    if (conversionEfficiency != null)
-      result.conversionEfficiency = conversionEfficiency;
-    if (lauterEfficiency != null) result.lauterEfficiency = lauterEfficiency;
-    if (mashEfficiency != null) result.mashEfficiency = mashEfficiency;
-    if (brewhouseEfficiency != null)
-      result.brewhouseEfficiency = brewhouseEfficiency;
     if (alcoholByVolume != null) result.alcoholByVolume = alcoholByVolume;
     if (attenuation != null) result.attenuation = attenuation;
     if (color != null) result.color = color;
     if (bitterness != null) result.bitterness = bitterness;
-    if (mashPh != null) result.mashPh = mashPh;
     if (beerPh != null) result.beerPh = beerPh;
-    if (boilTime != null) result.boilTime = boilTime;
     if (carbonationTemperature != null)
       result.carbonationTemperature = carbonationTemperature;
     if (titratableAcidity != null) result.titratableAcidity = titratableAcidity;
@@ -1362,12 +1896,6 @@ class Measurements extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'Measurements',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'beerproto.v1'),
       createEmptyInstance: Measurements.$_createMessage)
-    ..aOM<$2.VolumeType>(1, _omitFieldNames ? '' : 'boilVolume',
-        subBuilder: $2.VolumeType.$_createMessage)
-    ..aOM<$2.VolumeType>(2, _omitFieldNames ? '' : 'preBoilVolume',
-        subBuilder: $2.VolumeType.$_createMessage)
-    ..aOM<$2.VolumeType>(3, _omitFieldNames ? '' : 'postBoilKettleVolume',
-        subBuilder: $2.VolumeType.$_createMessage)
     ..aOM<$2.VolumeType>(4, _omitFieldNames ? '' : 'batchVolume',
         subBuilder: $2.VolumeType.$_createMessage)
     ..aOM<$2.VolumeType>(5, _omitFieldNames ? '' : 'fermenterVolume',
@@ -1378,26 +1906,10 @@ class Measurements extends $pb.GeneratedMessage {
         subBuilder: $2.VolumeType.$_createMessage)
     ..aOM<$2.VolumeType>(8, _omitFieldNames ? '' : 'packagingVolume',
         subBuilder: $2.VolumeType.$_createMessage)
-    ..aOM<$2.VolumeType>(9, _omitFieldNames ? '' : 'boilOffPerHour',
-        subBuilder: $2.VolumeType.$_createMessage)
-    ..aOM<$2.GravityType>(10, _omitFieldNames ? '' : 'firstWortGravity',
-        subBuilder: $2.GravityType.$_createMessage)
-    ..aOM<$2.GravityType>(11, _omitFieldNames ? '' : 'preBoilGravity',
-        subBuilder: $2.GravityType.$_createMessage)
-    ..aOM<$2.GravityType>(12, _omitFieldNames ? '' : 'postBoilGravity',
-        subBuilder: $2.GravityType.$_createMessage)
     ..aOM<$2.GravityType>(13, _omitFieldNames ? '' : 'originalGravity',
         subBuilder: $2.GravityType.$_createMessage)
     ..aOM<$2.GravityType>(14, _omitFieldNames ? '' : 'finalGravity',
         subBuilder: $2.GravityType.$_createMessage)
-    ..aOM<$2.PercentType>(15, _omitFieldNames ? '' : 'conversionEfficiency',
-        subBuilder: $2.PercentType.$_createMessage)
-    ..aOM<$2.PercentType>(16, _omitFieldNames ? '' : 'lauterEfficiency',
-        subBuilder: $2.PercentType.$_createMessage)
-    ..aOM<$2.PercentType>(17, _omitFieldNames ? '' : 'mashEfficiency',
-        subBuilder: $2.PercentType.$_createMessage)
-    ..aOM<$2.PercentType>(18, _omitFieldNames ? '' : 'brewhouseEfficiency',
-        subBuilder: $2.PercentType.$_createMessage)
     ..aOM<$2.PercentType>(19, _omitFieldNames ? '' : 'alcoholByVolume',
         subBuilder: $2.PercentType.$_createMessage)
     ..aOM<$2.PercentType>(20, _omitFieldNames ? '' : 'attenuation',
@@ -1406,12 +1918,8 @@ class Measurements extends $pb.GeneratedMessage {
         subBuilder: $2.ColorType.$_createMessage)
     ..aOM<$2.BitternessType>(22, _omitFieldNames ? '' : 'bitterness',
         subBuilder: $2.BitternessType.$_createMessage)
-    ..aOM<$2.AcidityType>(23, _omitFieldNames ? '' : 'mashPh',
-        subBuilder: $2.AcidityType.$_createMessage)
     ..aOM<$2.AcidityType>(24, _omitFieldNames ? '' : 'beerPh',
         subBuilder: $2.AcidityType.$_createMessage)
-    ..aOM<$2.TimeType>(25, _omitFieldNames ? '' : 'boilTime',
-        subBuilder: $2.TimeType.$_createMessage)
     ..aOM<$2.TemperatureType>(
         26, _omitFieldNames ? '' : 'carbonationTemperature',
         subBuilder: $2.TemperatureType.$_createMessage)
@@ -1444,314 +1952,160 @@ class Measurements extends $pb.GeneratedMessage {
 
   /// Volumes, roughly in process order.
   ///
-  /// NOTE: two pairs here overlap and the difference is not written down
-  /// anywhere. `boil_volume` and `pre_boil_volume` are separate labelled fields
-  /// in the pre-boil group; `bottling_volume` is collected at conditioning and
-  /// `packaging_volume` at completion. Both pairs are live, so neither can just
-  /// be dropped, but which one a brewer should fill in is undocumented.
-  @$pb.TagNumber(1)
-  $2.VolumeType get boilVolume => $_getN(0);
-  @$pb.TagNumber(1)
-  set boilVolume($2.VolumeType value) => $_setField(1, value);
-  @$pb.TagNumber(1)
-  $core.bool hasBoilVolume() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearBoilVolume() => $_clearField(1);
-  @$pb.TagNumber(1)
-  $2.VolumeType ensureBoilVolume() => $_ensure(0);
-
-  @$pb.TagNumber(2)
-  $2.VolumeType get preBoilVolume => $_getN(1);
-  @$pb.TagNumber(2)
-  set preBoilVolume($2.VolumeType value) => $_setField(2, value);
-  @$pb.TagNumber(2)
-  $core.bool hasPreBoilVolume() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearPreBoilVolume() => $_clearField(2);
-  @$pb.TagNumber(2)
-  $2.VolumeType ensurePreBoilVolume() => $_ensure(1);
-
-  @$pb.TagNumber(3)
-  $2.VolumeType get postBoilKettleVolume => $_getN(2);
-  @$pb.TagNumber(3)
-  set postBoilKettleVolume($2.VolumeType value) => $_setField(3, value);
-  @$pb.TagNumber(3)
-  $core.bool hasPostBoilKettleVolume() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearPostBoilKettleVolume() => $_clearField(3);
-  @$pb.TagNumber(3)
-  $2.VolumeType ensurePostBoilKettleVolume() => $_ensure(2);
-
+  /// NOTE: `bottling_volume` is collected at conditioning and
+  /// `packaging_volume` at completion. Both are live, so neither can just be
+  /// dropped, but which one a brewer should fill in is undocumented.
   @$pb.TagNumber(4)
-  $2.VolumeType get batchVolume => $_getN(3);
+  $2.VolumeType get batchVolume => $_getN(0);
   @$pb.TagNumber(4)
   set batchVolume($2.VolumeType value) => $_setField(4, value);
   @$pb.TagNumber(4)
-  $core.bool hasBatchVolume() => $_has(3);
+  $core.bool hasBatchVolume() => $_has(0);
   @$pb.TagNumber(4)
   void clearBatchVolume() => $_clearField(4);
   @$pb.TagNumber(4)
-  $2.VolumeType ensureBatchVolume() => $_ensure(3);
+  $2.VolumeType ensureBatchVolume() => $_ensure(0);
 
+  /// Into the fermenting vessels, every turn together.
   @$pb.TagNumber(5)
-  $2.VolumeType get fermenterVolume => $_getN(4);
+  $2.VolumeType get fermenterVolume => $_getN(1);
   @$pb.TagNumber(5)
   set fermenterVolume($2.VolumeType value) => $_setField(5, value);
   @$pb.TagNumber(5)
-  $core.bool hasFermenterVolume() => $_has(4);
+  $core.bool hasFermenterVolume() => $_has(1);
   @$pb.TagNumber(5)
   void clearFermenterVolume() => $_clearField(5);
   @$pb.TagNumber(5)
-  $2.VolumeType ensureFermenterVolume() => $_ensure(4);
+  $2.VolumeType ensureFermenterVolume() => $_ensure(1);
 
   @$pb.TagNumber(6)
-  $2.VolumeType get fermenterTopup => $_getN(5);
+  $2.VolumeType get fermenterTopup => $_getN(2);
   @$pb.TagNumber(6)
   set fermenterTopup($2.VolumeType value) => $_setField(6, value);
   @$pb.TagNumber(6)
-  $core.bool hasFermenterTopup() => $_has(5);
+  $core.bool hasFermenterTopup() => $_has(2);
   @$pb.TagNumber(6)
   void clearFermenterTopup() => $_clearField(6);
   @$pb.TagNumber(6)
-  $2.VolumeType ensureFermenterTopup() => $_ensure(5);
+  $2.VolumeType ensureFermenterTopup() => $_ensure(2);
 
   @$pb.TagNumber(7)
-  $2.VolumeType get bottlingVolume => $_getN(6);
+  $2.VolumeType get bottlingVolume => $_getN(3);
   @$pb.TagNumber(7)
   set bottlingVolume($2.VolumeType value) => $_setField(7, value);
   @$pb.TagNumber(7)
-  $core.bool hasBottlingVolume() => $_has(6);
+  $core.bool hasBottlingVolume() => $_has(3);
   @$pb.TagNumber(7)
   void clearBottlingVolume() => $_clearField(7);
   @$pb.TagNumber(7)
-  $2.VolumeType ensureBottlingVolume() => $_ensure(6);
+  $2.VolumeType ensureBottlingVolume() => $_ensure(3);
 
   @$pb.TagNumber(8)
-  $2.VolumeType get packagingVolume => $_getN(7);
+  $2.VolumeType get packagingVolume => $_getN(4);
   @$pb.TagNumber(8)
   set packagingVolume($2.VolumeType value) => $_setField(8, value);
   @$pb.TagNumber(8)
-  $core.bool hasPackagingVolume() => $_has(7);
+  $core.bool hasPackagingVolume() => $_has(4);
   @$pb.TagNumber(8)
   void clearPackagingVolume() => $_clearField(8);
   @$pb.TagNumber(8)
-  $2.VolumeType ensurePackagingVolume() => $_ensure(7);
+  $2.VolumeType ensurePackagingVolume() => $_ensure(4);
 
-  @$pb.TagNumber(9)
-  $2.VolumeType get boilOffPerHour => $_getN(8);
-  @$pb.TagNumber(9)
-  set boilOffPerHour($2.VolumeType value) => $_setField(9, value);
-  @$pb.TagNumber(9)
-  $core.bool hasBoilOffPerHour() => $_has(8);
-  @$pb.TagNumber(9)
-  void clearBoilOffPerHour() => $_clearField(9);
-  @$pb.TagNumber(9)
-  $2.VolumeType ensureBoilOffPerHour() => $_ensure(8);
-
-  /// Gravities, in process order.
-  ///
-  /// `first_wort_gravity` is the first runnings, before any sparge is collected.
-  /// Read together with pre_boil_gravity it separates conversion in the tun from
-  /// how well the grain bed was rinsed — the measurement
-  /// `conversion_efficiency` needs.
-  @$pb.TagNumber(10)
-  $2.GravityType get firstWortGravity => $_getN(9);
-  @$pb.TagNumber(10)
-  set firstWortGravity($2.GravityType value) => $_setField(10, value);
-  @$pb.TagNumber(10)
-  $core.bool hasFirstWortGravity() => $_has(9);
-  @$pb.TagNumber(10)
-  void clearFirstWortGravity() => $_clearField(10);
-  @$pb.TagNumber(10)
-  $2.GravityType ensureFirstWortGravity() => $_ensure(9);
-
-  @$pb.TagNumber(11)
-  $2.GravityType get preBoilGravity => $_getN(10);
-  @$pb.TagNumber(11)
-  set preBoilGravity($2.GravityType value) => $_setField(11, value);
-  @$pb.TagNumber(11)
-  $core.bool hasPreBoilGravity() => $_has(10);
-  @$pb.TagNumber(11)
-  void clearPreBoilGravity() => $_clearField(11);
-  @$pb.TagNumber(11)
-  $2.GravityType ensurePreBoilGravity() => $_ensure(10);
-
-  @$pb.TagNumber(12)
-  $2.GravityType get postBoilGravity => $_getN(11);
-  @$pb.TagNumber(12)
-  set postBoilGravity($2.GravityType value) => $_setField(12, value);
-  @$pb.TagNumber(12)
-  $core.bool hasPostBoilGravity() => $_has(11);
-  @$pb.TagNumber(12)
-  void clearPostBoilGravity() => $_clearField(12);
-  @$pb.TagNumber(12)
-  $2.GravityType ensurePostBoilGravity() => $_ensure(11);
-
+  /// The turns mixed in the fermenting vessels. Each turn's own is on
+  /// BrewTurnMeasurements.
   @$pb.TagNumber(13)
-  $2.GravityType get originalGravity => $_getN(12);
+  $2.GravityType get originalGravity => $_getN(5);
   @$pb.TagNumber(13)
   set originalGravity($2.GravityType value) => $_setField(13, value);
   @$pb.TagNumber(13)
-  $core.bool hasOriginalGravity() => $_has(12);
+  $core.bool hasOriginalGravity() => $_has(5);
   @$pb.TagNumber(13)
   void clearOriginalGravity() => $_clearField(13);
   @$pb.TagNumber(13)
-  $2.GravityType ensureOriginalGravity() => $_ensure(12);
+  $2.GravityType ensureOriginalGravity() => $_ensure(5);
 
   @$pb.TagNumber(14)
-  $2.GravityType get finalGravity => $_getN(13);
+  $2.GravityType get finalGravity => $_getN(6);
   @$pb.TagNumber(14)
   set finalGravity($2.GravityType value) => $_setField(14, value);
   @$pb.TagNumber(14)
-  $core.bool hasFinalGravity() => $_has(13);
+  $core.bool hasFinalGravity() => $_has(6);
   @$pb.TagNumber(14)
   void clearFinalGravity() => $_clearField(14);
   @$pb.TagNumber(14)
-  $2.GravityType ensureFinalGravity() => $_ensure(13);
-
-  /// All four halves of beerproto.EfficiencyType. Brewhouse plans every one of
-  /// them, and this used to measure only mash and brewhouse, which made the
-  /// other two impossible to check against the plan. Lauter is what other tools
-  /// call kettle efficiency.
-  @$pb.TagNumber(15)
-  $2.PercentType get conversionEfficiency => $_getN(14);
-  @$pb.TagNumber(15)
-  set conversionEfficiency($2.PercentType value) => $_setField(15, value);
-  @$pb.TagNumber(15)
-  $core.bool hasConversionEfficiency() => $_has(14);
-  @$pb.TagNumber(15)
-  void clearConversionEfficiency() => $_clearField(15);
-  @$pb.TagNumber(15)
-  $2.PercentType ensureConversionEfficiency() => $_ensure(14);
-
-  @$pb.TagNumber(16)
-  $2.PercentType get lauterEfficiency => $_getN(15);
-  @$pb.TagNumber(16)
-  set lauterEfficiency($2.PercentType value) => $_setField(16, value);
-  @$pb.TagNumber(16)
-  $core.bool hasLauterEfficiency() => $_has(15);
-  @$pb.TagNumber(16)
-  void clearLauterEfficiency() => $_clearField(16);
-  @$pb.TagNumber(16)
-  $2.PercentType ensureLauterEfficiency() => $_ensure(15);
-
-  @$pb.TagNumber(17)
-  $2.PercentType get mashEfficiency => $_getN(16);
-  @$pb.TagNumber(17)
-  set mashEfficiency($2.PercentType value) => $_setField(17, value);
-  @$pb.TagNumber(17)
-  $core.bool hasMashEfficiency() => $_has(16);
-  @$pb.TagNumber(17)
-  void clearMashEfficiency() => $_clearField(17);
-  @$pb.TagNumber(17)
-  $2.PercentType ensureMashEfficiency() => $_ensure(16);
-
-  @$pb.TagNumber(18)
-  $2.PercentType get brewhouseEfficiency => $_getN(17);
-  @$pb.TagNumber(18)
-  set brewhouseEfficiency($2.PercentType value) => $_setField(18, value);
-  @$pb.TagNumber(18)
-  $core.bool hasBrewhouseEfficiency() => $_has(17);
-  @$pb.TagNumber(18)
-  void clearBrewhouseEfficiency() => $_clearField(18);
-  @$pb.TagNumber(18)
-  $2.PercentType ensureBrewhouseEfficiency() => $_ensure(17);
+  $2.GravityType ensureFinalGravity() => $_ensure(6);
 
   @$pb.TagNumber(19)
-  $2.PercentType get alcoholByVolume => $_getN(18);
+  $2.PercentType get alcoholByVolume => $_getN(7);
   @$pb.TagNumber(19)
   set alcoholByVolume($2.PercentType value) => $_setField(19, value);
   @$pb.TagNumber(19)
-  $core.bool hasAlcoholByVolume() => $_has(18);
+  $core.bool hasAlcoholByVolume() => $_has(7);
   @$pb.TagNumber(19)
   void clearAlcoholByVolume() => $_clearField(19);
   @$pb.TagNumber(19)
-  $2.PercentType ensureAlcoholByVolume() => $_ensure(18);
+  $2.PercentType ensureAlcoholByVolume() => $_ensure(7);
 
   @$pb.TagNumber(20)
-  $2.PercentType get attenuation => $_getN(19);
+  $2.PercentType get attenuation => $_getN(8);
   @$pb.TagNumber(20)
   set attenuation($2.PercentType value) => $_setField(20, value);
   @$pb.TagNumber(20)
-  $core.bool hasAttenuation() => $_has(19);
+  $core.bool hasAttenuation() => $_has(8);
   @$pb.TagNumber(20)
   void clearAttenuation() => $_clearField(20);
   @$pb.TagNumber(20)
-  $2.PercentType ensureAttenuation() => $_ensure(19);
+  $2.PercentType ensureAttenuation() => $_ensure(8);
 
   @$pb.TagNumber(21)
-  $2.ColorType get color => $_getN(20);
+  $2.ColorType get color => $_getN(9);
   @$pb.TagNumber(21)
   set color($2.ColorType value) => $_setField(21, value);
   @$pb.TagNumber(21)
-  $core.bool hasColor() => $_has(20);
+  $core.bool hasColor() => $_has(9);
   @$pb.TagNumber(21)
   void clearColor() => $_clearField(21);
   @$pb.TagNumber(21)
-  $2.ColorType ensureColor() => $_ensure(20);
+  $2.ColorType ensureColor() => $_ensure(9);
 
   /// Measured bitterness — a lab assay, not a formula result. The recipe's IBU
   /// is a prediction and belongs to the recipe, and `adjusted_recipe` only ever
   /// holds design changes, so neither is a place to write down what came back
   /// from the lab. Expect it empty on most batches.
   @$pb.TagNumber(22)
-  $2.BitternessType get bitterness => $_getN(21);
+  $2.BitternessType get bitterness => $_getN(10);
   @$pb.TagNumber(22)
   set bitterness($2.BitternessType value) => $_setField(22, value);
   @$pb.TagNumber(22)
-  $core.bool hasBitterness() => $_has(21);
+  $core.bool hasBitterness() => $_has(10);
   @$pb.TagNumber(22)
   void clearBitterness() => $_clearField(22);
   @$pb.TagNumber(22)
-  $2.BitternessType ensureBitterness() => $_ensure(21);
-
-  @$pb.TagNumber(23)
-  $2.AcidityType get mashPh => $_getN(22);
-  @$pb.TagNumber(23)
-  set mashPh($2.AcidityType value) => $_setField(23, value);
-  @$pb.TagNumber(23)
-  $core.bool hasMashPh() => $_has(22);
-  @$pb.TagNumber(23)
-  void clearMashPh() => $_clearField(23);
-  @$pb.TagNumber(23)
-  $2.AcidityType ensureMashPh() => $_ensure(22);
+  $2.BitternessType ensureBitterness() => $_ensure(10);
 
   /// Measured counterpart to RecipeType.beer_ph, which was a target with nothing
   /// to compare against.
   @$pb.TagNumber(24)
-  $2.AcidityType get beerPh => $_getN(23);
+  $2.AcidityType get beerPh => $_getN(11);
   @$pb.TagNumber(24)
   set beerPh($2.AcidityType value) => $_setField(24, value);
   @$pb.TagNumber(24)
-  $core.bool hasBeerPh() => $_has(23);
+  $core.bool hasBeerPh() => $_has(11);
   @$pb.TagNumber(24)
   void clearBeerPh() => $_clearField(24);
   @$pb.TagNumber(24)
-  $2.AcidityType ensureBeerPh() => $_ensure(23);
-
-  /// What the boil actually ran for, as against the brewhouse's planned
-  /// boil_time. Drives the real boil-off rate.
-  @$pb.TagNumber(25)
-  $2.TimeType get boilTime => $_getN(24);
-  @$pb.TagNumber(25)
-  set boilTime($2.TimeType value) => $_setField(25, value);
-  @$pb.TagNumber(25)
-  $core.bool hasBoilTime() => $_has(24);
-  @$pb.TagNumber(25)
-  void clearBoilTime() => $_clearField(25);
-  @$pb.TagNumber(25)
-  $2.TimeType ensureBoilTime() => $_ensure(24);
+  $2.AcidityType ensureBeerPh() => $_ensure(11);
 
   @$pb.TagNumber(26)
-  $2.TemperatureType get carbonationTemperature => $_getN(25);
+  $2.TemperatureType get carbonationTemperature => $_getN(12);
   @$pb.TagNumber(26)
   set carbonationTemperature($2.TemperatureType value) => $_setField(26, value);
   @$pb.TagNumber(26)
-  $core.bool hasCarbonationTemperature() => $_has(25);
+  $core.bool hasCarbonationTemperature() => $_has(12);
   @$pb.TagNumber(26)
   void clearCarbonationTemperature() => $_clearField(26);
   @$pb.TagNumber(26)
-  $2.TemperatureType ensureCarbonationTemperature() => $_ensure(25);
+  $2.TemperatureType ensureCarbonationTemperature() => $_ensure(12);
 
   /// Titratable acidity, off a titration rather than a meter.
   ///
@@ -1760,16 +2114,16 @@ class Measurements extends $pb.GeneratedMessage {
   /// and the two are not derivable from one another. Expect it empty on beer,
   /// where nothing is titrated.
   @$pb.TagNumber(27)
-  $2.TitratableAcidityType get titratableAcidity => $_getN(26);
+  $2.TitratableAcidityType get titratableAcidity => $_getN(13);
   @$pb.TagNumber(27)
   set titratableAcidity($2.TitratableAcidityType value) =>
       $_setField(27, value);
   @$pb.TagNumber(27)
-  $core.bool hasTitratableAcidity() => $_has(26);
+  $core.bool hasTitratableAcidity() => $_has(13);
   @$pb.TagNumber(27)
   void clearTitratableAcidity() => $_clearField(27);
   @$pb.TagNumber(27)
-  $2.TitratableAcidityType ensureTitratableAcidity() => $_ensure(26);
+  $2.TitratableAcidityType ensureTitratableAcidity() => $_ensure(13);
 }
 
 /// The few predicted figures a recipe has nowhere to put.
@@ -1784,9 +2138,12 @@ class Measurements extends $pb.GeneratedMessage {
 /// the pre-boil figures, which depend on the system the beer is brewed on and
 /// so cannot belong to a recipe at all.
 ///
-/// Written once, when the batch is brewed, and never recomputed — which is the
+/// Held per BrewTurn, because the pre-boil figures and the mash pH depend on
+/// the vessels that turn is brewed in.
+///
+/// Written once, when the turn is brewed, and never recomputed — which is the
 /// whole point. Every figure here depends on a formula choice, and re-deriving
-/// them later against different choices silently rewrites what the batch
+/// them later against different choices silently rewrites what the turn
 /// predicted on the day, destroying the one comparison a batch record exists to
 /// support.
 class Estimates extends $pb.GeneratedMessage {

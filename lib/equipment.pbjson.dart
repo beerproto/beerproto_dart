@@ -173,19 +173,49 @@ final $typed_data.Uint8List equipmentItemTypeDescriptor = $convert.base64Decode(
     'YmVlcnByb3RvLnYxLlBlcmNlbnRUeXBlUgplZmZpY2llbmN5Ej0KDXRyYW5zZmVyX2xvc3MYCy'
     'ABKAsyGC5iZWVycHJvdG8udjEuVm9sdW1lVHlwZVIMdHJhbnNmZXJMb3Nz');
 
+@$core.Deprecated('Use vesselUseDescriptor instead')
+const VesselUse$json = {
+  '1': 'VesselUse',
+  '2': [
+    {'1': 'item_id', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'itemId'},
+    {
+      '1': 'job',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.beerproto.v1.EquipmentBaseForm',
+      '8': {},
+      '10': 'job'
+    },
+    {
+      '1': 'volume',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.VolumeType',
+      '10': 'volume'
+    },
+  ],
+};
+
+/// Descriptor for `VesselUse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List vesselUseDescriptor = $convert.base64Decode(
+    'CglWZXNzZWxVc2USJAoHaXRlbV9pZBgBIAEoCUILukgIyAEBcgOwAQFSBml0ZW1JZBI+CgNqb2'
+    'IYAiABKA4yHy5iZWVycHJvdG8udjEuRXF1aXBtZW50QmFzZUZvcm1CC7pICMgBAYIBAiAAUgNq'
+    'b2ISMAoGdm9sdW1lGAMgASgLMhguYmVlcnByb3RvLnYxLlZvbHVtZVR5cGVSBnZvbHVtZQ==');
+
 @$core.Deprecated('Use equipmentTypeDescriptor instead')
 const EquipmentType$json = {
   '1': 'EquipmentType',
   '2': [
     {'1': 'id', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'id'},
-    {'1': 'name', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'name'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
     {
       '1': 'equipment_items',
       '3': 3,
       '4': 3,
       '5': 11,
       '6': '.beerproto.v1.EquipmentItemType',
-      '8': {},
       '10': 'equipmentItems'
     },
     {
@@ -201,8 +231,7 @@ const EquipmentType$json = {
 
 /// Descriptor for `EquipmentType`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List equipmentTypeDescriptor = $convert.base64Decode(
-    'Cg1FcXVpcG1lbnRUeXBlEhsKAmlkGAEgASgJQgu6SAjIAQFyA7ABAVICaWQSHgoEbmFtZRgCIA'
-    'EoCUIKukgHyAEBcgIQA1IEbmFtZRJSCg9lcXVpcG1lbnRfaXRlbXMYAyADKAsyHy5iZWVycHJv'
-    'dG8udjEuRXF1aXBtZW50SXRlbVR5cGVCCLpIBZIBAggBUg5lcXVpcG1lbnRJdGVtcxJMChRicm'
-    'V3aG91c2VfZWZmaWNpZW5jeRgEIAEoCzIZLmJlZXJwcm90by52MS5QZXJjZW50VHlwZVITYnJl'
-    'd2hvdXNlRWZmaWNpZW5jeQ==');
+    'Cg1FcXVpcG1lbnRUeXBlEhsKAmlkGAEgASgJQgu6SAjIAQFyA7ABAVICaWQSEgoEbmFtZRgCIA'
+    'EoCVIEbmFtZRJICg9lcXVpcG1lbnRfaXRlbXMYAyADKAsyHy5iZWVycHJvdG8udjEuRXF1aXBt'
+    'ZW50SXRlbVR5cGVSDmVxdWlwbWVudEl0ZW1zEkwKFGJyZXdob3VzZV9lZmZpY2llbmN5GAQgAS'
+    'gLMhkuYmVlcnByb3RvLnYxLlBlcmNlbnRUeXBlUhNicmV3aG91c2VFZmZpY2llbmN5');

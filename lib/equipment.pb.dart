@@ -333,7 +333,109 @@ class EquipmentItemType extends $pb.GeneratedMessage {
   $0.VolumeType ensureTransferLoss() => $_ensure(10);
 }
 
+/// One job a vessel does in one brew: the item of the brew's EquipmentType
+/// doing it, the job, and, on a job shared by more than one vessel, the share of
+/// the job's volume this vessel holds.
+///
+/// A job is an EquipmentBaseForm, and need not equal the item's own form: a
+/// kettle mashing (brew in a bag) is an item of form BREW_KETTLE with a use of
+/// job MASH_TUN. A Grainfather mashing, lautering, boiling and whirlpooling is
+/// four uses naming one item, and the item is in equipment_items once, so a
+/// sum over the items (losses) counts it once.
+///
+/// Equipment with no uses (a setup, a BeerJSON import) is read by each item's
+/// own form.
+class VesselUse extends $pb.GeneratedMessage {
+  factory VesselUse({
+    $core.String? itemId,
+    EquipmentBaseForm? job,
+    $0.VolumeType? volume,
+  }) {
+    final result = VesselUse._();
+    if (itemId != null) result.itemId = itemId;
+    if (job != null) result.job = job;
+    if (volume != null) result.volume = volume;
+    return result;
+  }
+
+  VesselUse._();
+
+  factory VesselUse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      VesselUse()..mergeFromBuffer(data, registry);
+  factory VesselUse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      VesselUse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'VesselUse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'beerproto.v1'),
+      createEmptyInstance: VesselUse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'itemId')
+    ..aE<EquipmentBaseForm>(2, _omitFieldNames ? '' : 'job',
+        enumValues: EquipmentBaseForm.values)
+    ..aOM<$0.VolumeType>(3, _omitFieldNames ? '' : 'volume',
+        subBuilder: $0.VolumeType.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VesselUse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VesselUse copyWith(void Function(VesselUse) updates) =>
+      super.copyWith((message) => updates(message as VesselUse)) as VesselUse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use VesselUse() / VesselUse.new instead')
+  static VesselUse create() => VesselUse._();
+  static $pb.GeneratedMessage $_createMessage() => VesselUse._();
+  @$core.override
+  VesselUse createEmptyInstance() => VesselUse._();
+  @$core.pragma('dart2js:noInline')
+  static VesselUse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<VesselUse>(VesselUse.$_createMessage);
+  static VesselUse? _defaultInstance;
+
+  /// An EquipmentItemType.id in the same brew's EquipmentType.
+  @$pb.TagNumber(1)
+  $core.String get itemId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set itemId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasItemId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearItemId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  EquipmentBaseForm get job => $_getN(1);
+  @$pb.TagNumber(2)
+  set job(EquipmentBaseForm value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasJob() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearJob() => $_clearField(2);
+
+  /// The share of the job's volume this vessel holds. Unset when the vessel is
+  /// alone on its job: it holds the whole of it.
+  @$pb.TagNumber(3)
+  $0.VolumeType get volume => $_getN(2);
+  @$pb.TagNumber(3)
+  set volume($0.VolumeType value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasVolume() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearVolume() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.VolumeType ensureVolume() => $_ensure(2);
+}
+
 /// Provides necessary information for brewing equipment set
+///
+/// It is also the vessel list a recipe or a batch holds, which may have no name
+/// (it was not filled from a setup) and no items (a recipe that names no
+/// vessels yet), so neither is required.
 class EquipmentType extends $pb.GeneratedMessage {
   factory EquipmentType({
     $core.String? id,
@@ -402,6 +504,8 @@ class EquipmentType extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearId() => $_clearField(1);
 
+  /// The setup's name. On a recipe or batch, the setup the list was last
+  /// filled from, or empty.
   @$pb.TagNumber(2)
   $core.String get name => $_getSZ(1);
   @$pb.TagNumber(2)

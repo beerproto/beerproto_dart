@@ -15,6 +15,23 @@ import 'dart:convert' as $convert;
 import 'dart:core' as $core;
 import 'dart:typed_data' as $typed_data;
 
+@$core.Deprecated('Use brewTurnStatusDescriptor instead')
+const BrewTurnStatus$json = {
+  '1': 'BrewTurnStatus',
+  '2': [
+    {'1': 'BREW_TURN_STATUS_UNSPECIFIED', '2': 0},
+    {'1': 'BREW_TURN_STATUS_PLANNED', '2': 1},
+    {'1': 'BREW_TURN_STATUS_BREWING', '2': 2},
+    {'1': 'BREW_TURN_STATUS_DONE', '2': 3},
+  ],
+};
+
+/// Descriptor for `BrewTurnStatus`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List brewTurnStatusDescriptor = $convert.base64Decode(
+    'Cg5CcmV3VHVyblN0YXR1cxIgChxCUkVXX1RVUk5fU1RBVFVTX1VOU1BFQ0lGSUVEEAASHAoYQl'
+    'JFV19UVVJOX1NUQVRVU19QTEFOTkVEEAESHAoYQlJFV19UVVJOX1NUQVRVU19CUkVXSU5HEAIS'
+    'GQoVQlJFV19UVVJOX1NUQVRVU19ET05FEAM=');
+
 @$core.Deprecated('Use wineStyleTypeDescriptor instead')
 const WineStyleType$json = {
   '1': 'WineStyleType',
@@ -128,7 +145,6 @@ const Batch$json = {
       '6': '.beerproto.v1.BatchStatusType',
       '10': 'status'
     },
-    {'1': 'brew_step', '3': 7, '4': 1, '5': 13, '10': 'brewStep'},
     {
       '1': 'equipment',
       '3': 8,
@@ -154,14 +170,6 @@ const Batch$json = {
       '10': 'waterAdjustmentStrategy'
     },
     {
-      '1': 'mash_acid_additions',
-      '3': 11,
-      '4': 3,
-      '5': 11,
-      '6': '.beerproto.v1.MashAcidAddition',
-      '10': 'mashAcidAdditions'
-    },
-    {
       '1': 'fermentation_profile',
       '3': 12,
       '4': 1,
@@ -176,14 +184,6 @@ const Batch$json = {
       '5': 11,
       '6': '.beerproto.v1.Measurements',
       '10': 'measurements'
-    },
-    {
-      '1': 'estimates',
-      '3': 14,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.Estimates',
-      '10': 'estimates'
     },
     {
       '1': 'logs',
@@ -203,6 +203,30 @@ const Batch$json = {
       '6': '.beerproto.v1.WineStyleType',
       '10': 'wineStyle'
     },
+    {
+      '1': 'vessel_uses',
+      '3': 19,
+      '4': 3,
+      '5': 11,
+      '6': '.beerproto.v1.VesselUse',
+      '10': 'vesselUses'
+    },
+    {
+      '1': 'turns',
+      '3': 20,
+      '4': 3,
+      '5': 11,
+      '6': '.beerproto.v1.BrewTurn',
+      '10': 'turns'
+    },
+    {
+      '1': 'transfers',
+      '3': 21,
+      '4': 3,
+      '5': 11,
+      '6': '.beerproto.v1.VesselTransfer',
+      '10': 'transfers'
+    },
   ],
 };
 
@@ -211,19 +235,278 @@ final $typed_data.Uint8List batchDescriptor = $convert.base64Decode(
     'CgVCYXRjaBIOCgJpZBgBIAEoCVICaWQSGwoJcmVjaXBlX2lkGAIgASgJUghyZWNpcGVJZBISCg'
     'RuYW1lGAMgASgJUgRuYW1lEhQKBWJhdGNoGAQgASgNUgViYXRjaBIuCgRkYXRlGAUgASgLMhou'
     'Z29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIEZGF0ZRI1CgZzdGF0dXMYBiABKA4yHS5iZWVycH'
-    'JvdG8udjEuQmF0Y2hTdGF0dXNUeXBlUgZzdGF0dXMSGwoJYnJld19zdGVwGAcgASgNUghicmV3'
-    'U3RlcBI5CgllcXVpcG1lbnQYCCABKAsyGy5iZWVycHJvdG8udjEuRXF1aXBtZW50VHlwZVIJZX'
-    'F1aXBtZW50EjEKCHN0YXJ0ZXJzGAkgAygLMhUuYmVlcnByb3RvLnYxLlN0YXJ0ZXJSCHN0YXJ0'
-    'ZXJzEmUKGXdhdGVyX2FkanVzdG1lbnRfc3RyYXRlZ3kYCiABKA4yKS5iZWVycHJvdG8udjEuV2'
-    'F0ZXJBZGp1c3RtZW50U3RyYXRlZ3lUeXBlUhd3YXRlckFkanVzdG1lbnRTdHJhdGVneRJOChNt'
-    'YXNoX2FjaWRfYWRkaXRpb25zGAsgAygLMh4uYmVlcnByb3RvLnYxLk1hc2hBY2lkQWRkaXRpb2'
-    '5SEW1hc2hBY2lkQWRkaXRpb25zElQKFGZlcm1lbnRhdGlvbl9wcm9maWxlGAwgASgLMiEuYmVl'
-    'cnByb3RvLnYxLkZlcm1lbnRhdGlvblByb2ZpbGVSE2Zlcm1lbnRhdGlvblByb2ZpbGUSPgoMbW'
-    'Vhc3VyZW1lbnRzGA0gASgLMhouYmVlcnByb3RvLnYxLk1lYXN1cmVtZW50c1IMbWVhc3VyZW1l'
-    'bnRzEjUKCWVzdGltYXRlcxgOIAEoCzIXLmJlZXJwcm90by52MS5Fc3RpbWF0ZXNSCWVzdGltYX'
-    'RlcxIlCgRsb2dzGA8gAygLMhEuYmVlcnByb3RvLnYxLkxvZ1IEbG9ncxIUCgVub3RlcxgQIAEo'
-    'CVIFbm90ZXMSFgoGcmF0aW5nGBEgASgBUgZyYXRpbmcSOgoKd2luZV9zdHlsZRgSIAEoDjIbLm'
-    'JlZXJwcm90by52MS5XaW5lU3R5bGVUeXBlUgl3aW5lU3R5bGU=');
+    'JvdG8udjEuQmF0Y2hTdGF0dXNUeXBlUgZzdGF0dXMSOQoJZXF1aXBtZW50GAggASgLMhsuYmVl'
+    'cnByb3RvLnYxLkVxdWlwbWVudFR5cGVSCWVxdWlwbWVudBIxCghzdGFydGVycxgJIAMoCzIVLm'
+    'JlZXJwcm90by52MS5TdGFydGVyUghzdGFydGVycxJlChl3YXRlcl9hZGp1c3RtZW50X3N0cmF0'
+    'ZWd5GAogASgOMikuYmVlcnByb3RvLnYxLldhdGVyQWRqdXN0bWVudFN0cmF0ZWd5VHlwZVIXd2'
+    'F0ZXJBZGp1c3RtZW50U3RyYXRlZ3kSVAoUZmVybWVudGF0aW9uX3Byb2ZpbGUYDCABKAsyIS5i'
+    'ZWVycHJvdG8udjEuRmVybWVudGF0aW9uUHJvZmlsZVITZmVybWVudGF0aW9uUHJvZmlsZRI+Cg'
+    'xtZWFzdXJlbWVudHMYDSABKAsyGi5iZWVycHJvdG8udjEuTWVhc3VyZW1lbnRzUgxtZWFzdXJl'
+    'bWVudHMSJQoEbG9ncxgPIAMoCzIRLmJlZXJwcm90by52MS5Mb2dSBGxvZ3MSFAoFbm90ZXMYEC'
+    'ABKAlSBW5vdGVzEhYKBnJhdGluZxgRIAEoAVIGcmF0aW5nEjoKCndpbmVfc3R5bGUYEiABKA4y'
+    'Gy5iZWVycHJvdG8udjEuV2luZVN0eWxlVHlwZVIJd2luZVN0eWxlEjgKC3Zlc3NlbF91c2VzGB'
+    'MgAygLMhcuYmVlcnByb3RvLnYxLlZlc3NlbFVzZVIKdmVzc2VsVXNlcxIsCgV0dXJucxgUIAMo'
+    'CzIWLmJlZXJwcm90by52MS5CcmV3VHVyblIFdHVybnMSOgoJdHJhbnNmZXJzGBUgAygLMhwuYm'
+    'VlcnByb3RvLnYxLlZlc3NlbFRyYW5zZmVyUgl0cmFuc2ZlcnM=');
+
+@$core.Deprecated('Use brewTurnDescriptor instead')
+const BrewTurn$json = {
+  '1': 'BrewTurn',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {
+      '1': 'brew_date',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'brewDate'
+    },
+    {
+      '1': 'vessel_uses',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.beerproto.v1.VesselUse',
+      '10': 'vesselUses'
+    },
+    {'1': 'brew_step', '3': 4, '4': 1, '5': 13, '10': 'brewStep'},
+    {
+      '1': 'measurements',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.BrewTurnMeasurements',
+      '10': 'measurements'
+    },
+    {
+      '1': 'status',
+      '3': 6,
+      '4': 1,
+      '5': 14,
+      '6': '.beerproto.v1.BrewTurnStatus',
+      '10': 'status'
+    },
+    {
+      '1': 'mash_acid_additions',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.beerproto.v1.MashAcidAddition',
+      '10': 'mashAcidAdditions'
+    },
+    {
+      '1': 'estimates',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.Estimates',
+      '10': 'estimates'
+    },
+  ],
+};
+
+/// Descriptor for `BrewTurn`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List brewTurnDescriptor = $convert.base64Decode(
+    'CghCcmV3VHVybhIOCgJpZBgBIAEoCVICaWQSNwoJYnJld19kYXRlGAIgASgLMhouZ29vZ2xlLn'
+    'Byb3RvYnVmLlRpbWVzdGFtcFIIYnJld0RhdGUSOAoLdmVzc2VsX3VzZXMYAyADKAsyFy5iZWVy'
+    'cHJvdG8udjEuVmVzc2VsVXNlUgp2ZXNzZWxVc2VzEhsKCWJyZXdfc3RlcBgEIAEoDVIIYnJld1'
+    'N0ZXASRgoMbWVhc3VyZW1lbnRzGAUgASgLMiIuYmVlcnByb3RvLnYxLkJyZXdUdXJuTWVhc3Vy'
+    'ZW1lbnRzUgxtZWFzdXJlbWVudHMSNAoGc3RhdHVzGAYgASgOMhwuYmVlcnByb3RvLnYxLkJyZX'
+    'dUdXJuU3RhdHVzUgZzdGF0dXMSTgoTbWFzaF9hY2lkX2FkZGl0aW9ucxgHIAMoCzIeLmJlZXJw'
+    'cm90by52MS5NYXNoQWNpZEFkZGl0aW9uUhFtYXNoQWNpZEFkZGl0aW9ucxI1Cgllc3RpbWF0ZX'
+    'MYCCABKAsyFy5iZWVycHJvdG8udjEuRXN0aW1hdGVzUgllc3RpbWF0ZXM=');
+
+@$core.Deprecated('Use brewTurnMeasurementsDescriptor instead')
+const BrewTurnMeasurements$json = {
+  '1': 'BrewTurnMeasurements',
+  '2': [
+    {
+      '1': 'boil_volume',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.VolumeType',
+      '10': 'boilVolume'
+    },
+    {
+      '1': 'pre_boil_volume',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.VolumeType',
+      '10': 'preBoilVolume'
+    },
+    {
+      '1': 'post_boil_kettle_volume',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.VolumeType',
+      '10': 'postBoilKettleVolume'
+    },
+    {
+      '1': 'boil_off_per_hour',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.VolumeType',
+      '10': 'boilOffPerHour'
+    },
+    {
+      '1': 'fermenter_volume',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.VolumeType',
+      '10': 'fermenterVolume'
+    },
+    {
+      '1': 'first_wort_gravity',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.GravityType',
+      '10': 'firstWortGravity'
+    },
+    {
+      '1': 'pre_boil_gravity',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.GravityType',
+      '10': 'preBoilGravity'
+    },
+    {
+      '1': 'post_boil_gravity',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.GravityType',
+      '10': 'postBoilGravity'
+    },
+    {
+      '1': 'original_gravity',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.GravityType',
+      '10': 'originalGravity'
+    },
+    {
+      '1': 'conversion_efficiency',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.PercentType',
+      '10': 'conversionEfficiency'
+    },
+    {
+      '1': 'lauter_efficiency',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.PercentType',
+      '10': 'lauterEfficiency'
+    },
+    {
+      '1': 'mash_efficiency',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.PercentType',
+      '10': 'mashEfficiency'
+    },
+    {
+      '1': 'brewhouse_efficiency',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.PercentType',
+      '10': 'brewhouseEfficiency'
+    },
+    {
+      '1': 'mash_ph',
+      '3': 14,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.AcidityType',
+      '10': 'mashPh'
+    },
+    {
+      '1': 'boil_time',
+      '3': 15,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.TimeType',
+      '10': 'boilTime'
+    },
+  ],
+};
+
+/// Descriptor for `BrewTurnMeasurements`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List brewTurnMeasurementsDescriptor = $convert.base64Decode(
+    'ChRCcmV3VHVybk1lYXN1cmVtZW50cxI5Cgtib2lsX3ZvbHVtZRgBIAEoCzIYLmJlZXJwcm90by'
+    '52MS5Wb2x1bWVUeXBlUgpib2lsVm9sdW1lEkAKD3ByZV9ib2lsX3ZvbHVtZRgCIAEoCzIYLmJl'
+    'ZXJwcm90by52MS5Wb2x1bWVUeXBlUg1wcmVCb2lsVm9sdW1lEk8KF3Bvc3RfYm9pbF9rZXR0bG'
+    'Vfdm9sdW1lGAMgASgLMhguYmVlcnByb3RvLnYxLlZvbHVtZVR5cGVSFHBvc3RCb2lsS2V0dGxl'
+    'Vm9sdW1lEkMKEWJvaWxfb2ZmX3Blcl9ob3VyGAQgASgLMhguYmVlcnByb3RvLnYxLlZvbHVtZV'
+    'R5cGVSDmJvaWxPZmZQZXJIb3VyEkMKEGZlcm1lbnRlcl92b2x1bWUYBSABKAsyGC5iZWVycHJv'
+    'dG8udjEuVm9sdW1lVHlwZVIPZmVybWVudGVyVm9sdW1lEkcKEmZpcnN0X3dvcnRfZ3Jhdml0eR'
+    'gGIAEoCzIZLmJlZXJwcm90by52MS5HcmF2aXR5VHlwZVIQZmlyc3RXb3J0R3Jhdml0eRJDChBw'
+    'cmVfYm9pbF9ncmF2aXR5GAcgASgLMhkuYmVlcnByb3RvLnYxLkdyYXZpdHlUeXBlUg5wcmVCb2'
+    'lsR3Jhdml0eRJFChFwb3N0X2JvaWxfZ3Jhdml0eRgIIAEoCzIZLmJlZXJwcm90by52MS5HcmF2'
+    'aXR5VHlwZVIPcG9zdEJvaWxHcmF2aXR5EkQKEG9yaWdpbmFsX2dyYXZpdHkYCSABKAsyGS5iZW'
+    'VycHJvdG8udjEuR3Jhdml0eVR5cGVSD29yaWdpbmFsR3Jhdml0eRJOChVjb252ZXJzaW9uX2Vm'
+    'ZmljaWVuY3kYCiABKAsyGS5iZWVycHJvdG8udjEuUGVyY2VudFR5cGVSFGNvbnZlcnNpb25FZm'
+    'ZpY2llbmN5EkYKEWxhdXRlcl9lZmZpY2llbmN5GAsgASgLMhkuYmVlcnByb3RvLnYxLlBlcmNl'
+    'bnRUeXBlUhBsYXV0ZXJFZmZpY2llbmN5EkIKD21hc2hfZWZmaWNpZW5jeRgMIAEoCzIZLmJlZX'
+    'Jwcm90by52MS5QZXJjZW50VHlwZVIObWFzaEVmZmljaWVuY3kSTAoUYnJld2hvdXNlX2VmZmlj'
+    'aWVuY3kYDSABKAsyGS5iZWVycHJvdG8udjEuUGVyY2VudFR5cGVSE2JyZXdob3VzZUVmZmljaW'
+    'VuY3kSMgoHbWFzaF9waBgOIAEoCzIZLmJlZXJwcm90by52MS5BY2lkaXR5VHlwZVIGbWFzaFBo'
+    'EjMKCWJvaWxfdGltZRgPIAEoCzIWLmJlZXJwcm90by52MS5UaW1lVHlwZVIIYm9pbFRpbWU=');
+
+@$core.Deprecated('Use vesselTransferDescriptor instead')
+const VesselTransfer$json = {
+  '1': 'VesselTransfer',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'from_item_ids', '3': 2, '4': 3, '5': 9, '10': 'fromItemIds'},
+    {'1': 'to_item_ids', '3': 3, '4': 3, '5': 9, '10': 'toItemIds'},
+    {
+      '1': 'at',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'at'
+    },
+    {
+      '1': 'volume',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.VolumeType',
+      '10': 'volume'
+    },
+    {
+      '1': 'loss',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.VolumeType',
+      '10': 'loss'
+    },
+  ],
+};
+
+/// Descriptor for `VesselTransfer`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List vesselTransferDescriptor = $convert.base64Decode(
+    'Cg5WZXNzZWxUcmFuc2ZlchIOCgJpZBgBIAEoCVICaWQSIgoNZnJvbV9pdGVtX2lkcxgCIAMoCV'
+    'ILZnJvbUl0ZW1JZHMSHgoLdG9faXRlbV9pZHMYAyADKAlSCXRvSXRlbUlkcxIqCgJhdBgEIAEo'
+    'CzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSAmF0EjAKBnZvbHVtZRgFIAEoCzIYLmJlZX'
+    'Jwcm90by52MS5Wb2x1bWVUeXBlUgZ2b2x1bWUSLAoEbG9zcxgGIAEoCzIYLmJlZXJwcm90by52'
+    'MS5Wb2x1bWVUeXBlUgRsb3Nz');
 
 @$core.Deprecated('Use mashAcidAdditionDescriptor instead')
 const MashAcidAddition$json = {
@@ -588,30 +871,6 @@ const Measurements$json = {
   '1': 'Measurements',
   '2': [
     {
-      '1': 'boil_volume',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.VolumeType',
-      '10': 'boilVolume'
-    },
-    {
-      '1': 'pre_boil_volume',
-      '3': 2,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.VolumeType',
-      '10': 'preBoilVolume'
-    },
-    {
-      '1': 'post_boil_kettle_volume',
-      '3': 3,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.VolumeType',
-      '10': 'postBoilKettleVolume'
-    },
-    {
       '1': 'batch_volume',
       '3': 4,
       '4': 1,
@@ -652,38 +911,6 @@ const Measurements$json = {
       '10': 'packagingVolume'
     },
     {
-      '1': 'boil_off_per_hour',
-      '3': 9,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.VolumeType',
-      '10': 'boilOffPerHour'
-    },
-    {
-      '1': 'first_wort_gravity',
-      '3': 10,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.GravityType',
-      '10': 'firstWortGravity'
-    },
-    {
-      '1': 'pre_boil_gravity',
-      '3': 11,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.GravityType',
-      '10': 'preBoilGravity'
-    },
-    {
-      '1': 'post_boil_gravity',
-      '3': 12,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.GravityType',
-      '10': 'postBoilGravity'
-    },
-    {
       '1': 'original_gravity',
       '3': 13,
       '4': 1,
@@ -698,38 +925,6 @@ const Measurements$json = {
       '5': 11,
       '6': '.beerproto.v1.GravityType',
       '10': 'finalGravity'
-    },
-    {
-      '1': 'conversion_efficiency',
-      '3': 15,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.PercentType',
-      '10': 'conversionEfficiency'
-    },
-    {
-      '1': 'lauter_efficiency',
-      '3': 16,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.PercentType',
-      '10': 'lauterEfficiency'
-    },
-    {
-      '1': 'mash_efficiency',
-      '3': 17,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.PercentType',
-      '10': 'mashEfficiency'
-    },
-    {
-      '1': 'brewhouse_efficiency',
-      '3': 18,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.PercentType',
-      '10': 'brewhouseEfficiency'
     },
     {
       '1': 'alcohol_by_volume',
@@ -764,28 +959,12 @@ const Measurements$json = {
       '10': 'bitterness'
     },
     {
-      '1': 'mash_ph',
-      '3': 23,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.AcidityType',
-      '10': 'mashPh'
-    },
-    {
       '1': 'beer_ph',
       '3': 24,
       '4': 1,
       '5': 11,
       '6': '.beerproto.v1.AcidityType',
       '10': 'beerPh'
-    },
-    {
-      '1': 'boil_time',
-      '3': 25,
-      '4': 1,
-      '5': 11,
-      '6': '.beerproto.v1.TimeType',
-      '10': 'boilTime'
     },
     {
       '1': 'carbonation_temperature',
@@ -808,40 +987,24 @@ const Measurements$json = {
 
 /// Descriptor for `Measurements`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List measurementsDescriptor = $convert.base64Decode(
-    'CgxNZWFzdXJlbWVudHMSOQoLYm9pbF92b2x1bWUYASABKAsyGC5iZWVycHJvdG8udjEuVm9sdW'
-    '1lVHlwZVIKYm9pbFZvbHVtZRJACg9wcmVfYm9pbF92b2x1bWUYAiABKAsyGC5iZWVycHJvdG8u'
-    'djEuVm9sdW1lVHlwZVINcHJlQm9pbFZvbHVtZRJPChdwb3N0X2JvaWxfa2V0dGxlX3ZvbHVtZR'
-    'gDIAEoCzIYLmJlZXJwcm90by52MS5Wb2x1bWVUeXBlUhRwb3N0Qm9pbEtldHRsZVZvbHVtZRI7'
-    'CgxiYXRjaF92b2x1bWUYBCABKAsyGC5iZWVycHJvdG8udjEuVm9sdW1lVHlwZVILYmF0Y2hWb2'
-    'x1bWUSQwoQZmVybWVudGVyX3ZvbHVtZRgFIAEoCzIYLmJlZXJwcm90by52MS5Wb2x1bWVUeXBl'
-    'Ug9mZXJtZW50ZXJWb2x1bWUSQQoPZmVybWVudGVyX3RvcHVwGAYgASgLMhguYmVlcnByb3RvLn'
-    'YxLlZvbHVtZVR5cGVSDmZlcm1lbnRlclRvcHVwEkEKD2JvdHRsaW5nX3ZvbHVtZRgHIAEoCzIY'
-    'LmJlZXJwcm90by52MS5Wb2x1bWVUeXBlUg5ib3R0bGluZ1ZvbHVtZRJDChBwYWNrYWdpbmdfdm'
-    '9sdW1lGAggASgLMhguYmVlcnByb3RvLnYxLlZvbHVtZVR5cGVSD3BhY2thZ2luZ1ZvbHVtZRJD'
-    'ChFib2lsX29mZl9wZXJfaG91chgJIAEoCzIYLmJlZXJwcm90by52MS5Wb2x1bWVUeXBlUg5ib2'
-    'lsT2ZmUGVySG91chJHChJmaXJzdF93b3J0X2dyYXZpdHkYCiABKAsyGS5iZWVycHJvdG8udjEu'
-    'R3Jhdml0eVR5cGVSEGZpcnN0V29ydEdyYXZpdHkSQwoQcHJlX2JvaWxfZ3Jhdml0eRgLIAEoCz'
-    'IZLmJlZXJwcm90by52MS5HcmF2aXR5VHlwZVIOcHJlQm9pbEdyYXZpdHkSRQoRcG9zdF9ib2ls'
-    'X2dyYXZpdHkYDCABKAsyGS5iZWVycHJvdG8udjEuR3Jhdml0eVR5cGVSD3Bvc3RCb2lsR3Jhdm'
-    'l0eRJEChBvcmlnaW5hbF9ncmF2aXR5GA0gASgLMhkuYmVlcnByb3RvLnYxLkdyYXZpdHlUeXBl'
-    'Ug9vcmlnaW5hbEdyYXZpdHkSPgoNZmluYWxfZ3Jhdml0eRgOIAEoCzIZLmJlZXJwcm90by52MS'
-    '5HcmF2aXR5VHlwZVIMZmluYWxHcmF2aXR5Ek4KFWNvbnZlcnNpb25fZWZmaWNpZW5jeRgPIAEo'
-    'CzIZLmJlZXJwcm90by52MS5QZXJjZW50VHlwZVIUY29udmVyc2lvbkVmZmljaWVuY3kSRgoRbG'
-    'F1dGVyX2VmZmljaWVuY3kYECABKAsyGS5iZWVycHJvdG8udjEuUGVyY2VudFR5cGVSEGxhdXRl'
-    'ckVmZmljaWVuY3kSQgoPbWFzaF9lZmZpY2llbmN5GBEgASgLMhkuYmVlcnByb3RvLnYxLlBlcm'
-    'NlbnRUeXBlUg5tYXNoRWZmaWNpZW5jeRJMChRicmV3aG91c2VfZWZmaWNpZW5jeRgSIAEoCzIZ'
-    'LmJlZXJwcm90by52MS5QZXJjZW50VHlwZVITYnJld2hvdXNlRWZmaWNpZW5jeRJFChFhbGNvaG'
-    '9sX2J5X3ZvbHVtZRgTIAEoCzIZLmJlZXJwcm90by52MS5QZXJjZW50VHlwZVIPYWxjb2hvbEJ5'
-    'Vm9sdW1lEjsKC2F0dGVudWF0aW9uGBQgASgLMhkuYmVlcnByb3RvLnYxLlBlcmNlbnRUeXBlUg'
-    'thdHRlbnVhdGlvbhItCgVjb2xvchgVIAEoCzIXLmJlZXJwcm90by52MS5Db2xvclR5cGVSBWNv'
-    'bG9yEjwKCmJpdHRlcm5lc3MYFiABKAsyHC5iZWVycHJvdG8udjEuQml0dGVybmVzc1R5cGVSCm'
-    'JpdHRlcm5lc3MSMgoHbWFzaF9waBgXIAEoCzIZLmJlZXJwcm90by52MS5BY2lkaXR5VHlwZVIG'
-    'bWFzaFBoEjIKB2JlZXJfcGgYGCABKAsyGS5iZWVycHJvdG8udjEuQWNpZGl0eVR5cGVSBmJlZX'
-    'JQaBIzCglib2lsX3RpbWUYGSABKAsyFi5iZWVycHJvdG8udjEuVGltZVR5cGVSCGJvaWxUaW1l'
-    'ElYKF2NhcmJvbmF0aW9uX3RlbXBlcmF0dXJlGBogASgLMh0uYmVlcnByb3RvLnYxLlRlbXBlcm'
-    'F0dXJlVHlwZVIWY2FyYm9uYXRpb25UZW1wZXJhdHVyZRJSChJ0aXRyYXRhYmxlX2FjaWRpdHkY'
-    'GyABKAsyIy5iZWVycHJvdG8udjEuVGl0cmF0YWJsZUFjaWRpdHlUeXBlUhF0aXRyYXRhYmxlQW'
-    'NpZGl0eQ==');
+    'CgxNZWFzdXJlbWVudHMSOwoMYmF0Y2hfdm9sdW1lGAQgASgLMhguYmVlcnByb3RvLnYxLlZvbH'
+    'VtZVR5cGVSC2JhdGNoVm9sdW1lEkMKEGZlcm1lbnRlcl92b2x1bWUYBSABKAsyGC5iZWVycHJv'
+    'dG8udjEuVm9sdW1lVHlwZVIPZmVybWVudGVyVm9sdW1lEkEKD2Zlcm1lbnRlcl90b3B1cBgGIA'
+    'EoCzIYLmJlZXJwcm90by52MS5Wb2x1bWVUeXBlUg5mZXJtZW50ZXJUb3B1cBJBCg9ib3R0bGlu'
+    'Z192b2x1bWUYByABKAsyGC5iZWVycHJvdG8udjEuVm9sdW1lVHlwZVIOYm90dGxpbmdWb2x1bW'
+    'USQwoQcGFja2FnaW5nX3ZvbHVtZRgIIAEoCzIYLmJlZXJwcm90by52MS5Wb2x1bWVUeXBlUg9w'
+    'YWNrYWdpbmdWb2x1bWUSRAoQb3JpZ2luYWxfZ3Jhdml0eRgNIAEoCzIZLmJlZXJwcm90by52MS'
+    '5HcmF2aXR5VHlwZVIPb3JpZ2luYWxHcmF2aXR5Ej4KDWZpbmFsX2dyYXZpdHkYDiABKAsyGS5i'
+    'ZWVycHJvdG8udjEuR3Jhdml0eVR5cGVSDGZpbmFsR3Jhdml0eRJFChFhbGNvaG9sX2J5X3ZvbH'
+    'VtZRgTIAEoCzIZLmJlZXJwcm90by52MS5QZXJjZW50VHlwZVIPYWxjb2hvbEJ5Vm9sdW1lEjsK'
+    'C2F0dGVudWF0aW9uGBQgASgLMhkuYmVlcnByb3RvLnYxLlBlcmNlbnRUeXBlUgthdHRlbnVhdG'
+    'lvbhItCgVjb2xvchgVIAEoCzIXLmJlZXJwcm90by52MS5Db2xvclR5cGVSBWNvbG9yEjwKCmJp'
+    'dHRlcm5lc3MYFiABKAsyHC5iZWVycHJvdG8udjEuQml0dGVybmVzc1R5cGVSCmJpdHRlcm5lc3'
+    'MSMgoHYmVlcl9waBgYIAEoCzIZLmJlZXJwcm90by52MS5BY2lkaXR5VHlwZVIGYmVlclBoElYK'
+    'F2NhcmJvbmF0aW9uX3RlbXBlcmF0dXJlGBogASgLMh0uYmVlcnByb3RvLnYxLlRlbXBlcmF0dX'
+    'JlVHlwZVIWY2FyYm9uYXRpb25UZW1wZXJhdHVyZRJSChJ0aXRyYXRhYmxlX2FjaWRpdHkYGyAB'
+    'KAsyIy5iZWVycHJvdG8udjEuVGl0cmF0YWJsZUFjaWRpdHlUeXBlUhF0aXRyYXRhYmxlQWNpZG'
+    'l0eQ==');
 
 @$core.Deprecated('Use estimatesDescriptor instead')
 const Estimates$json = {
