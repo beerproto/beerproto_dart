@@ -54,6 +54,11 @@ class PackagingVesselUnit extends $pb.ProtobufEnum {
       PackagingVesselUnit._(
           7, _omitEnumNames ? '' : 'PACKAGING_VESSEL_UNIT_CAN');
 
+  /// barrel: a wooden cask beer is aged in, tracked one by one as a keg is
+  static const PackagingVesselUnit PACKAGING_VESSEL_UNIT_BARREL =
+      PackagingVesselUnit._(
+          8, _omitEnumNames ? '' : 'PACKAGING_VESSEL_UNIT_BARREL');
+
   static const $core.List<PackagingVesselUnit> values = <PackagingVesselUnit>[
     PACKAGING_VESSEL_UNIT_UNSPECIFIED,
     PACKAGING_VESSEL_UNIT_KEG,
@@ -63,10 +68,11 @@ class PackagingVesselUnit extends $pb.ProtobufEnum {
     PACKAGING_VESSEL_UNIT_FIRKIN,
     PACKAGING_VESSEL_UNIT_OTHER,
     PACKAGING_VESSEL_UNIT_CAN,
+    PACKAGING_VESSEL_UNIT_BARREL,
   ];
 
   static final $core.List<PackagingVesselUnit?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 7);
+      $pb.ProtobufEnum.$_initByValueList(values, 8);
   static PackagingVesselUnit? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

@@ -27,6 +27,7 @@ const PackagingVesselUnit$json = {
     {'1': 'PACKAGING_VESSEL_UNIT_FIRKIN', '2': 5},
     {'1': 'PACKAGING_VESSEL_UNIT_OTHER', '2': 6},
     {'1': 'PACKAGING_VESSEL_UNIT_CAN', '2': 7},
+    {'1': 'PACKAGING_VESSEL_UNIT_BARREL', '2': 8},
   ],
 };
 
@@ -37,7 +38,7 @@ final $typed_data.Uint8List packagingVesselUnitDescriptor = $convert.base64Decod
     'X1VOSVRfQk9UVExFEAISHgoaUEFDS0FHSU5HX1ZFU1NFTF9VTklUX0NBU0sQAxIeChpQQUNLQU'
     'dJTkdfVkVTU0VMX1VOSVRfVEFOSxAEEiAKHFBBQ0tBR0lOR19WRVNTRUxfVU5JVF9GSVJLSU4Q'
     'BRIfChtQQUNLQUdJTkdfVkVTU0VMX1VOSVRfT1RIRVIQBhIdChlQQUNLQUdJTkdfVkVTU0VMX1'
-    'VOSVRfQ0FOEAc=');
+    'VOSVRfQ0FOEAcSIAocUEFDS0FHSU5HX1ZFU1NFTF9VTklUX0JBUlJFTBAI');
 
 @$core.Deprecated('Use carbonationStepDescriptor instead')
 const CarbonationStep$json = {
