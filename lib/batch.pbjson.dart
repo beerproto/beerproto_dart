@@ -806,6 +806,8 @@ const Log$json = {
       '6': '.beerproto.v1.Taste',
       '10': 'taste'
     },
+    {'1': 'author_user_id', '3': 8, '4': 1, '5': 9, '10': 'authorUserId'},
+    {'1': 'author_name', '3': 9, '4': 1, '5': 9, '10': 'authorName'},
   ],
 };
 
@@ -816,7 +818,8 @@ final $typed_data.Uint8List logDescriptor = $convert.base64Decode(
     'ZWVycHJvdG8udjEuQmF0Y2hTdGF0dXNUeXBlUgZzdGF0dXMSMwoHZ3Jhdml0eRgFIAEoCzIZLm'
     'JlZXJwcm90by52MS5HcmF2aXR5VHlwZVIHZ3Jhdml0eRI/Cgt0ZW1wZXJhdHVyZRgGIAEoCzId'
     'LmJlZXJwcm90by52MS5UZW1wZXJhdHVyZVR5cGVSC3RlbXBlcmF0dXJlEikKBXRhc3RlGAcgAS'
-    'gLMhMuYmVlcnByb3RvLnYxLlRhc3RlUgV0YXN0ZQ==');
+    'gLMhMuYmVlcnByb3RvLnYxLlRhc3RlUgV0YXN0ZRIkCg5hdXRob3JfdXNlcl9pZBgIIAEoCVIM'
+    'YXV0aG9yVXNlcklkEh8KC2F1dGhvcl9uYW1lGAkgASgJUgphdXRob3JOYW1l');
 
 @$core.Deprecated('Use tasteDescriptor instead')
 const Taste$json = {

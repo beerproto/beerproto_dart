@@ -1492,6 +1492,8 @@ class Log extends $pb.GeneratedMessage {
     $2.GravityType? gravity,
     $2.TemperatureType? temperature,
     Taste? taste,
+    $core.String? authorUserId,
+    $core.String? authorName,
   }) {
     final result = Log._();
     if (id != null) result.id = id;
@@ -1501,6 +1503,8 @@ class Log extends $pb.GeneratedMessage {
     if (gravity != null) result.gravity = gravity;
     if (temperature != null) result.temperature = temperature;
     if (taste != null) result.taste = taste;
+    if (authorUserId != null) result.authorUserId = authorUserId;
+    if (authorName != null) result.authorName = authorName;
     return result;
   }
 
@@ -1529,6 +1533,8 @@ class Log extends $pb.GeneratedMessage {
         subBuilder: $2.TemperatureType.$_createMessage)
     ..aOM<Taste>(7, _omitFieldNames ? '' : 'taste',
         subBuilder: Taste.$_createMessage)
+    ..aOS(8, _omitFieldNames ? '' : 'authorUserId')
+    ..aOS(9, _omitFieldNames ? '' : 'authorName')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1627,6 +1633,27 @@ class Log extends $pb.GeneratedMessage {
   void clearTaste() => $_clearField(7);
   @$pb.TagNumber(7)
   Taste ensureTaste() => $_ensure(6);
+
+  /// Who wrote it: the account's id, and its name as it read then — shown
+  /// beside the entry ("Ross · Fermenting") without looking anyone up. Empty
+  /// on entries written before this was recorded.
+  @$pb.TagNumber(8)
+  $core.String get authorUserId => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set authorUserId($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAuthorUserId() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAuthorUserId() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get authorName => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set authorName($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAuthorName() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAuthorName() => $_clearField(9);
 }
 
 /// A tasting recorded against a log entry.
