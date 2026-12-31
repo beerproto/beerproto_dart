@@ -310,6 +310,7 @@ class BrewTurn extends $pb.GeneratedMessage {
     BrewTurnStatus? status,
     $core.Iterable<MashAcidAddition>? mashAcidAdditions,
     Estimates? estimates,
+    $core.String? brewStepKey,
   }) {
     final result = BrewTurn._();
     if (id != null) result.id = id;
@@ -321,6 +322,7 @@ class BrewTurn extends $pb.GeneratedMessage {
     if (mashAcidAdditions != null)
       result.mashAcidAdditions.addAll(mashAcidAdditions);
     if (estimates != null) result.estimates = estimates;
+    if (brewStepKey != null) result.brewStepKey = brewStepKey;
     return result;
   }
 
@@ -351,6 +353,7 @@ class BrewTurn extends $pb.GeneratedMessage {
         subBuilder: MashAcidAddition.$_createMessage)
     ..aOM<Estimates>(8, _omitFieldNames ? '' : 'estimates',
         subBuilder: Estimates.$_createMessage)
+    ..aOS(9, _omitFieldNames ? '' : 'brewStepKey')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -446,6 +449,23 @@ class BrewTurn extends $pb.GeneratedMessage {
   void clearEstimates() => $_clearField(8);
   @$pb.TagNumber(8)
   Estimates ensureEstimates() => $_ensure(7);
+
+  /// Which step brew_step points at, as a key that names the step itself
+  /// rather than its place in the list (the stage, the step's kind and what
+  /// it is for, e.g. "boil/addition/<hop id>/2700"). The steps are worked out
+  /// from the recipe on every device, so the list can change under a turn —
+  /// an app that lays out more steps, a recipe edited mid-brew — and the
+  /// index alone then lands on another step. A reader finds the step by this
+  /// key when it can, and falls back on brew_step when it is empty (a turn
+  /// saved before it was recorded) or names no step it lays out.
+  @$pb.TagNumber(9)
+  $core.String get brewStepKey => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set brewStepKey($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasBrewStepKey() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearBrewStepKey() => $_clearField(9);
 }
 
 /// What is measured on one turn's brew day. The batch's own Measurements hold

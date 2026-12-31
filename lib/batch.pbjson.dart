@@ -303,6 +303,7 @@ const BrewTurn$json = {
       '6': '.beerproto.v1.Estimates',
       '10': 'estimates'
     },
+    {'1': 'brew_step_key', '3': 9, '4': 1, '5': 9, '10': 'brewStepKey'},
   ],
 };
 
@@ -315,7 +316,8 @@ final $typed_data.Uint8List brewTurnDescriptor = $convert.base64Decode(
     'ZW1lbnRzUgxtZWFzdXJlbWVudHMSNAoGc3RhdHVzGAYgASgOMhwuYmVlcnByb3RvLnYxLkJyZX'
     'dUdXJuU3RhdHVzUgZzdGF0dXMSTgoTbWFzaF9hY2lkX2FkZGl0aW9ucxgHIAMoCzIeLmJlZXJw'
     'cm90by52MS5NYXNoQWNpZEFkZGl0aW9uUhFtYXNoQWNpZEFkZGl0aW9ucxI1Cgllc3RpbWF0ZX'
-    'MYCCABKAsyFy5iZWVycHJvdG8udjEuRXN0aW1hdGVzUgllc3RpbWF0ZXM=');
+    'MYCCABKAsyFy5iZWVycHJvdG8udjEuRXN0aW1hdGVzUgllc3RpbWF0ZXMSIgoNYnJld19zdGVw'
+    'X2tleRgJIAEoCVILYnJld1N0ZXBLZXk=');
 
 @$core.Deprecated('Use brewTurnMeasurementsDescriptor instead')
 const BrewTurnMeasurements$json = {
