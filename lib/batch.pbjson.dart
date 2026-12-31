@@ -304,7 +304,33 @@ const BrewTurn$json = {
       '10': 'estimates'
     },
     {'1': 'brew_step_key', '3': 9, '4': 1, '5': 9, '10': 'brewStepKey'},
+    {
+      '1': 'additions_ticked_at',
+      '3': 10,
+      '4': 3,
+      '5': 11,
+      '6': '.beerproto.v1.BrewTurn.AdditionsTickedAtEntry',
+      '10': 'additionsTickedAt'
+    },
   ],
+  '3': [BrewTurn_AdditionsTickedAtEntry$json],
+};
+
+@$core.Deprecated('Use brewTurnDescriptor instead')
+const BrewTurn_AdditionsTickedAtEntry$json = {
+  '1': 'AdditionsTickedAtEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {
+      '1': 'value',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'value'
+    },
+  ],
+  '7': {'7': true},
 };
 
 /// Descriptor for `BrewTurn`. Decode as a `google.protobuf.DescriptorProto`.
@@ -317,7 +343,10 @@ final $typed_data.Uint8List brewTurnDescriptor = $convert.base64Decode(
     'dUdXJuU3RhdHVzUgZzdGF0dXMSTgoTbWFzaF9hY2lkX2FkZGl0aW9ucxgHIAMoCzIeLmJlZXJw'
     'cm90by52MS5NYXNoQWNpZEFkZGl0aW9uUhFtYXNoQWNpZEFkZGl0aW9ucxI1Cgllc3RpbWF0ZX'
     'MYCCABKAsyFy5iZWVycHJvdG8udjEuRXN0aW1hdGVzUgllc3RpbWF0ZXMSIgoNYnJld19zdGVw'
-    'X2tleRgJIAEoCVILYnJld1N0ZXBLZXk=');
+    'X2tleRgJIAEoCVILYnJld1N0ZXBLZXkSXQoTYWRkaXRpb25zX3RpY2tlZF9hdBgKIAMoCzItLm'
+    'JlZXJwcm90by52MS5CcmV3VHVybi5BZGRpdGlvbnNUaWNrZWRBdEVudHJ5UhFhZGRpdGlvbnNU'
+    'aWNrZWRBdBpgChZBZGRpdGlvbnNUaWNrZWRBdEVudHJ5EhAKA2tleRgBIAEoCVIDa2V5EjAKBX'
+    'ZhbHVlGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIFdmFsdWU6AjgB');
 
 @$core.Deprecated('Use brewTurnMeasurementsDescriptor instead')
 const BrewTurnMeasurements$json = {

@@ -311,6 +311,8 @@ class BrewTurn extends $pb.GeneratedMessage {
     $core.Iterable<MashAcidAddition>? mashAcidAdditions,
     Estimates? estimates,
     $core.String? brewStepKey,
+    $core.Iterable<$core.MapEntry<$core.String, $0.Timestamp>>?
+        additionsTickedAt,
   }) {
     final result = BrewTurn._();
     if (id != null) result.id = id;
@@ -323,6 +325,8 @@ class BrewTurn extends $pb.GeneratedMessage {
       result.mashAcidAdditions.addAll(mashAcidAdditions);
     if (estimates != null) result.estimates = estimates;
     if (brewStepKey != null) result.brewStepKey = brewStepKey;
+    if (additionsTickedAt != null)
+      result.additionsTickedAt.addEntries(additionsTickedAt);
     return result;
   }
 
@@ -354,6 +358,14 @@ class BrewTurn extends $pb.GeneratedMessage {
     ..aOM<Estimates>(8, _omitFieldNames ? '' : 'estimates',
         subBuilder: Estimates.$_createMessage)
     ..aOS(9, _omitFieldNames ? '' : 'brewStepKey')
+    ..m<$core.String, $0.Timestamp>(
+        10, _omitFieldNames ? '' : 'additionsTickedAt',
+        entryClassName: 'BrewTurn.AdditionsTickedAtEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OM,
+        valueCreator: $0.Timestamp.$_createMessage,
+        valueDefaultOrMaker: $0.Timestamp.getDefault,
+        packageName: const $pb.PackageName('beerproto.v1'))
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -466,6 +478,14 @@ class BrewTurn extends $pb.GeneratedMessage {
   $core.bool hasBrewStepKey() => $_has(8);
   @$pb.TagNumber(9)
   void clearBrewStepKey() => $_clearField(9);
+
+  /// What the brewer has ticked off on this turn's brew day, and when: each
+  /// entry an addition's id (a hop, a miscellaneous item, the grist, the yeast)
+  /// and the moment it was ticked as gone in. Only a tick puts an entry here —
+  /// its time coming on the step clock does not, so an addition reads due, then
+  /// overdue, until it is ticked. Removing the entry unticks it.
+  @$pb.TagNumber(10)
+  $pb.PbMap<$core.String, $0.Timestamp> get additionsTickedAt => $_getMap(9);
 }
 
 /// What is measured on one turn's brew day. The batch's own Measurements hold
