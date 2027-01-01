@@ -90,6 +90,14 @@ const PackagingVesselBase$json = {
       '6': '.beerproto.v1.PackagingGraphicType',
       '10': 'graphics'
     },
+    {
+      '1': 'max_carbonation',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.CarbonationType',
+      '10': 'maxCarbonation'
+    },
   ],
 };
 
@@ -100,7 +108,8 @@ final $typed_data.Uint8List packagingVesselBaseDescriptor = $convert.base64Decod
     'DXZlc3NlbF92b2x1bWUYAyABKAsyGC5iZWVycHJvdG8udjEuVm9sdW1lVHlwZVIMdmVzc2VsVm'
     '9sdW1lEicKD3Zlc3NlbF9xdWFudGl0eRgEIAEoBVIOdmVzc2VsUXVhbnRpdHkSIAoLZGVzY3Jp'
     'cHRpb24YBSABKAlSC2Rlc2NyaXB0aW9uEj4KCGdyYXBoaWNzGAYgAygLMiIuYmVlcnByb3RvLn'
-    'YxLlBhY2thZ2luZ0dyYXBoaWNUeXBlUghncmFwaGljcw==');
+    'YxLlBhY2thZ2luZ0dyYXBoaWNUeXBlUghncmFwaGljcxJGCg9tYXhfY2FyYm9uYXRpb24YByAB'
+    'KAsyHS5iZWVycHJvdG8udjEuQ2FyYm9uYXRpb25UeXBlUg5tYXhDYXJib25hdGlvbg==');
 
 @$core.Deprecated('Use packagingVesselTypeDescriptor instead')
 const PackagingVesselType$json = {

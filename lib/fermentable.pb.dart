@@ -38,6 +38,7 @@ class FermentableBase extends $pb.GeneratedMessage {
     $0.DiastaticPowerType? diastaticPower,
     $0.AcidityType? diPh,
     $0.BufferingCapacityType? bufferingCapacity,
+    Cereal? cereal,
   }) {
     final result = FermentableBase._();
     if (type != null) result.type = type;
@@ -51,6 +52,7 @@ class FermentableBase extends $pb.GeneratedMessage {
     if (diastaticPower != null) result.diastaticPower = diastaticPower;
     if (diPh != null) result.diPh = diPh;
     if (bufferingCapacity != null) result.bufferingCapacity = bufferingCapacity;
+    if (cereal != null) result.cereal = cereal;
     return result;
   }
 
@@ -86,6 +88,7 @@ class FermentableBase extends $pb.GeneratedMessage {
     ..aOM<$0.BufferingCapacityType>(
         11, _omitFieldNames ? '' : 'bufferingCapacity',
         subBuilder: $0.BufferingCapacityType.$_createMessage)
+    ..aE<Cereal>(12, _omitFieldNames ? '' : 'cereal', enumValues: Cereal.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -222,6 +225,18 @@ class FermentableBase extends $pb.GeneratedMessage {
   void clearBufferingCapacity() => $_clearField(11);
   @$pb.TagNumber(11)
   $0.BufferingCapacityType ensureBufferingCapacity() => $_ensure(10);
+
+  /// The cereal a grain or extract is made from, the main one for a blend,
+  /// so a label can declare its allergens. Unspecified for a sugar, fruit,
+  /// honey or an unknown grain.
+  @$pb.TagNumber(12)
+  Cereal get cereal => $_getN(11);
+  @$pb.TagNumber(12)
+  set cereal(Cereal value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasCereal() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearCereal() => $_clearField(12);
 }
 
 /// FermentableType collects the attributes of a fermentable ingredient to store as record information

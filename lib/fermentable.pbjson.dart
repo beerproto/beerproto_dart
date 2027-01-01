@@ -15,6 +15,30 @@ import 'dart:convert' as $convert;
 import 'dart:core' as $core;
 import 'dart:typed_data' as $typed_data;
 
+@$core.Deprecated('Use cerealDescriptor instead')
+const Cereal$json = {
+  '1': 'Cereal',
+  '2': [
+    {'1': 'CEREAL_UNSPECIFIED', '2': 0},
+    {'1': 'CEREAL_BARLEY', '2': 1},
+    {'1': 'CEREAL_WHEAT', '2': 2},
+    {'1': 'CEREAL_RYE', '2': 3},
+    {'1': 'CEREAL_OATS', '2': 4},
+    {'1': 'CEREAL_CORN', '2': 5},
+    {'1': 'CEREAL_RICE', '2': 6},
+    {'1': 'CEREAL_SORGHUM', '2': 7},
+    {'1': 'CEREAL_MILLET', '2': 8},
+    {'1': 'CEREAL_BUCKWHEAT', '2': 9},
+  ],
+};
+
+/// Descriptor for `Cereal`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List cerealDescriptor = $convert.base64Decode(
+    'CgZDZXJlYWwSFgoSQ0VSRUFMX1VOU1BFQ0lGSUVEEAASEQoNQ0VSRUFMX0JBUkxFWRABEhAKDE'
+    'NFUkVBTF9XSEVBVBACEg4KCkNFUkVBTF9SWUUQAxIPCgtDRVJFQUxfT0FUUxAEEg8KC0NFUkVB'
+    'TF9DT1JOEAUSDwoLQ0VSRUFMX1JJQ0UQBhISCg5DRVJFQUxfU09SR0hVTRAHEhEKDUNFUkVBTF'
+    '9NSUxMRVQQCBIUChBDRVJFQUxfQlVDS1dIRUFUEAk=');
+
 @$core.Deprecated('Use grainCrushDescriptor instead')
 const GrainCrush$json = {
   '1': 'GrainCrush',
@@ -150,6 +174,15 @@ const FermentableBase$json = {
       '6': '.beerproto.v1.BufferingCapacityType',
       '10': 'bufferingCapacity'
     },
+    {
+      '1': 'cereal',
+      '3': 12,
+      '4': 1,
+      '5': 14,
+      '6': '.beerproto.v1.Cereal',
+      '8': {},
+      '10': 'cereal'
+    },
   ],
 };
 
@@ -165,7 +198,8 @@ final $typed_data.Uint8List fermentableBaseDescriptor = $convert.base64Decode(
     'F0aWNfcG93ZXIYCSABKAsyIC5iZWVycHJvdG8udjEuRGlhc3RhdGljUG93ZXJUeXBlUg5kaWFz'
     'dGF0aWNQb3dlchIuCgVkaV9waBgKIAEoCzIZLmJlZXJwcm90by52MS5BY2lkaXR5VHlwZVIEZG'
     'lQaBJSChJidWZmZXJpbmdfY2FwYWNpdHkYCyABKAsyIy5iZWVycHJvdG8udjEuQnVmZmVyaW5n'
-    'Q2FwYWNpdHlUeXBlUhFidWZmZXJpbmdDYXBhY2l0eQ==');
+    'Q2FwYWNpdHlUeXBlUhFidWZmZXJpbmdDYXBhY2l0eRI2CgZjZXJlYWwYDCABKA4yFC5iZWVycH'
+    'JvdG8udjEuQ2VyZWFsQgi6SAWCAQIQAVIGY2VyZWFs');
 
 @$core.Deprecated('Use fermentableTypeDescriptor instead')
 const FermentableType$json = {

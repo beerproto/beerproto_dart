@@ -32,6 +32,7 @@ class PackagingVesselBase extends $pb.GeneratedMessage {
     $core.int? vesselQuantity,
     $core.String? description,
     $core.Iterable<$1.PackagingGraphicType>? graphics,
+    $0.CarbonationType? maxCarbonation,
   }) {
     final result = PackagingVesselBase._();
     if (name != null) result.name = name;
@@ -40,6 +41,7 @@ class PackagingVesselBase extends $pb.GeneratedMessage {
     if (vesselQuantity != null) result.vesselQuantity = vesselQuantity;
     if (description != null) result.description = description;
     if (graphics != null) result.graphics.addAll(graphics);
+    if (maxCarbonation != null) result.maxCarbonation = maxCarbonation;
     return result;
   }
 
@@ -65,6 +67,8 @@ class PackagingVesselBase extends $pb.GeneratedMessage {
     ..aOS(5, _omitFieldNames ? '' : 'description')
     ..pPM<$1.PackagingGraphicType>(6, _omitFieldNames ? '' : 'graphics',
         subBuilder: $1.PackagingGraphicType.$_createMessage)
+    ..aOM<$0.CarbonationType>(7, _omitFieldNames ? '' : 'maxCarbonation',
+        subBuilder: $0.CarbonationType.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -139,6 +143,20 @@ class PackagingVesselBase extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(6)
   $pb.PbList<$1.PackagingGraphicType> get graphics => $_getList(5);
+
+  /// The most CO₂ the package is rated to hold, in volumes. Empty for an
+  /// ordinary bottle, which the app takes as 3.0 vols. A heavy Belgian
+  /// bottle holds more, a can or a growler differs.
+  @$pb.TagNumber(7)
+  $0.CarbonationType get maxCarbonation => $_getN(6);
+  @$pb.TagNumber(7)
+  set maxCarbonation($0.CarbonationType value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMaxCarbonation() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMaxCarbonation() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $0.CarbonationType ensureMaxCarbonation() => $_ensure(6);
 }
 
 /// PackagingVesselType - a per vessel representation of a packaging process

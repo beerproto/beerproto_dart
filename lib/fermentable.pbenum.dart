@@ -14,6 +14,51 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+class Cereal extends $pb.ProtobufEnum {
+  static const Cereal CEREAL_UNSPECIFIED =
+      Cereal._(0, _omitEnumNames ? '' : 'CEREAL_UNSPECIFIED');
+  static const Cereal CEREAL_BARLEY =
+      Cereal._(1, _omitEnumNames ? '' : 'CEREAL_BARLEY');
+
+  /// wheat, with spelt, einkorn, emmer and khorasan
+  static const Cereal CEREAL_WHEAT =
+      Cereal._(2, _omitEnumNames ? '' : 'CEREAL_WHEAT');
+  static const Cereal CEREAL_RYE =
+      Cereal._(3, _omitEnumNames ? '' : 'CEREAL_RYE');
+  static const Cereal CEREAL_OATS =
+      Cereal._(4, _omitEnumNames ? '' : 'CEREAL_OATS');
+  static const Cereal CEREAL_CORN =
+      Cereal._(5, _omitEnumNames ? '' : 'CEREAL_CORN');
+  static const Cereal CEREAL_RICE =
+      Cereal._(6, _omitEnumNames ? '' : 'CEREAL_RICE');
+  static const Cereal CEREAL_SORGHUM =
+      Cereal._(7, _omitEnumNames ? '' : 'CEREAL_SORGHUM');
+  static const Cereal CEREAL_MILLET =
+      Cereal._(8, _omitEnumNames ? '' : 'CEREAL_MILLET');
+  static const Cereal CEREAL_BUCKWHEAT =
+      Cereal._(9, _omitEnumNames ? '' : 'CEREAL_BUCKWHEAT');
+
+  static const $core.List<Cereal> values = <Cereal>[
+    CEREAL_UNSPECIFIED,
+    CEREAL_BARLEY,
+    CEREAL_WHEAT,
+    CEREAL_RYE,
+    CEREAL_OATS,
+    CEREAL_CORN,
+    CEREAL_RICE,
+    CEREAL_SORGHUM,
+    CEREAL_MILLET,
+    CEREAL_BUCKWHEAT,
+  ];
+
+  static final $core.List<Cereal?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 9);
+  static Cereal? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const Cereal._(super.value, super.name);
+}
+
 class GrainCrush extends $pb.ProtobufEnum {
   static const GrainCrush GRAIN_CRUSH_UNSPECIFIED =
       GrainCrush._(0, _omitEnumNames ? '' : 'GRAIN_CRUSH_UNSPECIFIED');

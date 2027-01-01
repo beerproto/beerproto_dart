@@ -37,6 +37,7 @@ class MashStepType extends $pb.GeneratedMessage {
     $0.VolumeType? amount,
     $0.TemperatureType? stepTemperature,
     $0.SpecificVolumeType? waterGrainRatio,
+    DecoctionType? decoction,
   }) {
     final result = MashStepType._();
     if (id != null) result.id = id;
@@ -52,6 +53,7 @@ class MashStepType extends $pb.GeneratedMessage {
     if (amount != null) result.amount = amount;
     if (stepTemperature != null) result.stepTemperature = stepTemperature;
     if (waterGrainRatio != null) result.waterGrainRatio = waterGrainRatio;
+    if (decoction != null) result.decoction = decoction;
     return result;
   }
 
@@ -91,6 +93,8 @@ class MashStepType extends $pb.GeneratedMessage {
         subBuilder: $0.TemperatureType.$_createMessage)
     ..aOM<$0.SpecificVolumeType>(13, _omitFieldNames ? '' : 'waterGrainRatio',
         subBuilder: $0.SpecificVolumeType.$_createMessage)
+    ..aOM<DecoctionType>(14, _omitFieldNames ? '' : 'decoction',
+        subBuilder: DecoctionType.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -252,6 +256,132 @@ class MashStepType extends $pb.GeneratedMessage {
   void clearWaterGrainRatio() => $_clearField(13);
   @$pb.TagNumber(13)
   $0.SpecificVolumeType ensureWaterGrainRatio() => $_ensure(12);
+
+  /// How a decoction step is run: set only when type is MASH_STEP_UNIT_DECOCTION.
+  /// step_temperature stays the temperature the whole mash reaches once the
+  /// boiled portion is returned.
+  @$pb.TagNumber(14)
+  DecoctionType get decoction => $_getN(13);
+  @$pb.TagNumber(14)
+  set decoction(DecoctionType value) => $_setField(14, value);
+  @$pb.TagNumber(14)
+  $core.bool hasDecoction() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearDecoction() => $_clearField(14);
+  @$pb.TagNumber(14)
+  DecoctionType ensureDecoction() => $_ensure(13);
+}
+
+/// A decoction: part of the mash pulled, rested, boiled and returned to raise
+/// the rest of it to the step's temperature.
+class DecoctionType extends $pb.GeneratedMessage {
+  factory DecoctionType({
+    $0.PercentType? portion,
+    $0.TemperatureType? restTemperature,
+    $0.TimeType? restTime,
+    $0.TimeType? boilTime,
+  }) {
+    final result = DecoctionType._();
+    if (portion != null) result.portion = portion;
+    if (restTemperature != null) result.restTemperature = restTemperature;
+    if (restTime != null) result.restTime = restTime;
+    if (boilTime != null) result.boilTime = boilTime;
+    return result;
+  }
+
+  DecoctionType._();
+
+  factory DecoctionType.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DecoctionType()..mergeFromBuffer(data, registry);
+  factory DecoctionType.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DecoctionType()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DecoctionType',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'beerproto.v1'),
+      createEmptyInstance: DecoctionType.$_createMessage)
+    ..aOM<$0.PercentType>(1, _omitFieldNames ? '' : 'portion',
+        subBuilder: $0.PercentType.$_createMessage)
+    ..aOM<$0.TemperatureType>(2, _omitFieldNames ? '' : 'restTemperature',
+        subBuilder: $0.TemperatureType.$_createMessage)
+    ..aOM<$0.TimeType>(3, _omitFieldNames ? '' : 'restTime',
+        subBuilder: $0.TimeType.$_createMessage)
+    ..aOM<$0.TimeType>(4, _omitFieldNames ? '' : 'boilTime',
+        subBuilder: $0.TimeType.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DecoctionType clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DecoctionType copyWith(void Function(DecoctionType) updates) =>
+      super.copyWith((message) => updates(message as DecoctionType))
+          as DecoctionType;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DecoctionType() / DecoctionType.new instead')
+  static DecoctionType create() => DecoctionType._();
+  static $pb.GeneratedMessage $_createMessage() => DecoctionType._();
+  @$core.override
+  DecoctionType createEmptyInstance() => DecoctionType._();
+  @$core.pragma('dart2js:noInline')
+  static DecoctionType getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DecoctionType>(
+          DecoctionType.$_createMessage);
+  static DecoctionType? _defaultInstance;
+
+  /// The share of the mash pulled, thick part first. Empty when unknown (an
+  /// import that never said), for the app to suggest one.
+  @$pb.TagNumber(1)
+  $0.PercentType get portion => $_getN(0);
+  @$pb.TagNumber(1)
+  set portion($0.PercentType value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPortion() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPortion() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.PercentType ensurePortion() => $_ensure(0);
+
+  /// The rest the pulled portion is held at before it boils, commonly a
+  /// saccharification rest of 65–72 °C. Empty for none.
+  @$pb.TagNumber(2)
+  $0.TemperatureType get restTemperature => $_getN(1);
+  @$pb.TagNumber(2)
+  set restTemperature($0.TemperatureType value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRestTemperature() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRestTemperature() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.TemperatureType ensureRestTemperature() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $0.TimeType get restTime => $_getN(2);
+  @$pb.TagNumber(3)
+  set restTime($0.TimeType value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRestTime() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRestTime() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.TimeType ensureRestTime() => $_ensure(2);
+
+  /// How long the pulled portion boils before it goes back.
+  @$pb.TagNumber(4)
+  $0.TimeType get boilTime => $_getN(3);
+  @$pb.TagNumber(4)
+  set boilTime($0.TimeType value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasBoilTime() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearBoilTime() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.TimeType ensureBoilTime() => $_ensure(3);
 }
 
 const $core.bool _omitFieldNames =

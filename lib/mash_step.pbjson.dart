@@ -128,6 +128,14 @@ const MashStepType$json = {
       '6': '.beerproto.v1.SpecificVolumeType',
       '10': 'waterGrainRatio'
     },
+    {
+      '1': 'decoction',
+      '3': 14,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.DecoctionType',
+      '10': 'decoction'
+    },
   ],
 };
 
@@ -146,4 +154,52 @@ final $typed_data.Uint8List mashStepTypeDescriptor = $convert.base64Decode(
     'GC5iZWVycHJvdG8udjEuVm9sdW1lVHlwZVIGYW1vdW50ElAKEHN0ZXBfdGVtcGVyYXR1cmUYDC'
     'ABKAsyHS5iZWVycHJvdG8udjEuVGVtcGVyYXR1cmVUeXBlQga6SAPIAQFSD3N0ZXBUZW1wZXJh'
     'dHVyZRJMChF3YXRlcl9ncmFpbl9yYXRpbxgNIAEoCzIgLmJlZXJwcm90by52MS5TcGVjaWZpY1'
-    'ZvbHVtZVR5cGVSD3dhdGVyR3JhaW5SYXRpbw==');
+    'ZvbHVtZVR5cGVSD3dhdGVyR3JhaW5SYXRpbxI5CglkZWNvY3Rpb24YDiABKAsyGy5iZWVycHJv'
+    'dG8udjEuRGVjb2N0aW9uVHlwZVIJZGVjb2N0aW9u');
+
+@$core.Deprecated('Use decoctionTypeDescriptor instead')
+const DecoctionType$json = {
+  '1': 'DecoctionType',
+  '2': [
+    {
+      '1': 'portion',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.PercentType',
+      '10': 'portion'
+    },
+    {
+      '1': 'rest_temperature',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.TemperatureType',
+      '10': 'restTemperature'
+    },
+    {
+      '1': 'rest_time',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.TimeType',
+      '10': 'restTime'
+    },
+    {
+      '1': 'boil_time',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.beerproto.v1.TimeType',
+      '10': 'boilTime'
+    },
+  ],
+};
+
+/// Descriptor for `DecoctionType`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List decoctionTypeDescriptor = $convert.base64Decode(
+    'Cg1EZWNvY3Rpb25UeXBlEjMKB3BvcnRpb24YASABKAsyGS5iZWVycHJvdG8udjEuUGVyY2VudF'
+    'R5cGVSB3BvcnRpb24SSAoQcmVzdF90ZW1wZXJhdHVyZRgCIAEoCzIdLmJlZXJwcm90by52MS5U'
+    'ZW1wZXJhdHVyZVR5cGVSD3Jlc3RUZW1wZXJhdHVyZRIzCglyZXN0X3RpbWUYAyABKAsyFi5iZW'
+    'VycHJvdG8udjEuVGltZVR5cGVSCHJlc3RUaW1lEjMKCWJvaWxfdGltZRgEIAEoCzIWLmJlZXJw'
+    'cm90by52MS5UaW1lVHlwZVIIYm9pbFRpbWU=');
